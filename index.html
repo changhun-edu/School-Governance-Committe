@@ -1524,6 +1524,8 @@ function pSearch(){
 /* ─── 시작 ─── */
 (function init(){
  let saved=null;try{saved=JSON.parse(store.sget('hw-cur')||'null')}catch(e){}
+ let qp=null;try{qp=new URLSearchParams(location.search).get('q')}catch(e){}
+ if(qp&&qp.trim()&&store.sget('hw-qp')!==qp){saved={page:'search',arg:qp.trim()};store.sset('hw-qp',qp)}
  H.rep({hw:1,root:true,page:'home'});
  if(saved&&saved.page&&saved.page!=='home'){cur=saved;H.push({hw:1,page:cur.page,arg:cur.arg})}
  else{cur={page:'home',arg:null};H.push({hw:1,page:'home',arg:null})}
