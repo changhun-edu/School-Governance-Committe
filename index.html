@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>학교운영위원회 한눈에</title>
-<meta name="description" content="학교운영위원회 구성·선출·회의 운영과 이 시기에 점검할 안건, 묻고 답하기 199문항 검색">
+<meta name="description" content="학교운영위원회 구성·선출·회의 운영과 이 시기에 점검할 안건, 심의 대상 판별기, 묻고 답하기 244문항 검색">
 <meta name="theme-color" content="#16294A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='4' fill='%23fff' stroke='%2316294A' stroke-width='4'/%3E%3Cpath d='M16 20h32M16 30h32M16 40h18' stroke='%2316294A' stroke-width='4'/%3E%3Ccircle cx='45' cy='44' r='11' fill='none' stroke='%23C0392B' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -398,6 +398,23 @@ footer .credit{margin-top:20px;padding-top:14px;border-top:1px solid var(--rule)
 }
 .flash{animation:fl 1.2s ease}
 @keyframes fl{0%{background:var(--amber-soft)}100%{background:transparent}}
+.needbox{background:var(--sheet);border:1px solid var(--rule);border-top:3px solid var(--ink);padding:20px 22px;margin:0 0 30px}
+.needbox h2{margin:0 0 4px;font-size:22px}
+.needbox p{margin:0;font-size:14.5px;color:var(--ink2)}
+.needbox .btn{margin-top:2px}
+.nlg{margin:14px 0 4px;gap:6px 16px}.nlg .rtype{margin:0 4px 0 0;font-size:12.5px;padding:0 6px}
+.nh{font-size:17px;margin:22px 0 6px}
+.nlist{border-top:2px solid var(--ink)}
+.nlist button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--rule);padding:12px 0;text-align:left;cursor:pointer}
+.nlist button b{font-size:15.5px;font-weight:600;line-height:1.45}
+.nlist button:hover b{text-decoration:underline;text-decoration-color:var(--seal);text-underline-offset:4px}
+.nlist .rtype,.sitem .rtype{flex:none;margin:0;font-size:12.5px;padding:0 7px}
+.nask{margin:28px 0 0;padding:4px 0 4px 16px;border-left:3px solid var(--seal)}
+.nask h2{font-size:17px;margin:0}.nask p{margin:2px 0 10px;font-size:14.5px;color:var(--ink2)}
+.nask.small{margin-top:20px}
+.nres{margin-top:14px}.nres .big{font-size:21px;line-height:1.5;margin:4px 0 8px}
+.nreal{list-style:none;padding:0}.nreal li{padding:7px 0;border-top:1px solid var(--rule2);margin:0;font-size:14.5px}.nreal li span{display:block;font-size:13px;color:var(--pine)}
+.nq{border:0;padding:0;margin:0 0 20px;min-width:0}.nq legend{font-weight:600;padding:0;margin-bottom:6px}.nq p{margin:-2px 0 6px}.nq .seg label{min-width:100px}
 .totop{position:fixed;right:16px;bottom:18px;width:44px;height:44px;border-radius:6px;border:1px solid var(--rule);background:var(--sheet);display:none;place-items:center;cursor:pointer;z-index:15}
 .totop.show{display:grid}
 
@@ -525,6 +542,11 @@ footer .credit{margin-top:20px;padding-top:14px;border-top:1px solid var(--rule)
    <li>「초·중등교육법」과 같은 법 시행령</li>
    <li>「광주광역시립학교 운영위원회 설치·운영에 관한 조례」, 2021.12.15. 개정</li>
    <li>「학교운영위원회 운영 절차 간소화 관련 안내」, 2026</li>
+   <li>『학교운영위원회 업무편람』, 경기도교육청, 2026.3.</li>
+   <li>『2024 방과후학교 운영 길라잡이』, 광주광역시교육청</li>
+   <li>『2024년 학교체육 활성화 기본계획』, 교육부</li>
+   <li>「학습지원 소프트웨어 선정 기준 안내」, 교육부, 2025.12.</li>
+   <li>「학교폭력예방 및 대책에 관한 법률 시행령」</li>
    <li>한 초등학교의 2021~2026 실제 안건(학교명 삭제)</li>
   </ul></div>
   <div><h2>글꼴</h2><ul><li>고운바탕(Gowun Batang) © 2021 The Gowun Batang Project Authors(류양희)</li><li>프리텐다드(Pretendard) © 2021 길형진(Kil Hyung-jin)</li><li>모두 <a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a></li></ul></div>
@@ -982,6 +1004,248 @@ const SIDO = [
 ['제주','1년','2차 연임','3월로 하되 규정','-','1년, 연임']
 ];
 
+/* ─── 심의 대상 판별 자료 ───
+   v: need 심의 필요 | plan 연간계획에 넣어 함께 심의 | no 심의 대상 아님 | split 확인 필요
+   b: law 법령에 적혀 있음 | guide 교육부·교육청 자료나 길잡이 | read 조문을 읽고 정리(공식 해석 아님)
+   kw: 검색용 다른 이름, re: 실제 학교 안건에서 사례를 찾는 규칙 */
+const NEEDV={need:['c','심의 필요'],plan:['b','연간계획에 넣어 함께 심의'],no:['a','심의 대상 아님'],split:['d','확인 필요']};
+const NEEDB={law:'법령에 적혀 있는 내용입니다.',guide:'교육부·교육청 자료나 학교운영위원회 길잡이를 참고했습니다.',read:'조문을 읽고 정리한 내용이며 공식 해석이 아닙니다. 애매하면 교육청에 확인하세요.'};
+const NEEDC=['방과후·방학','교육과정·행사','학부모 부담·물품','규칙·예산·기금','사람·시설','이미 심의한 것'];
+const NEED=[
+{k:'sports-after',c:0,n:'방과후·방학 학교스포츠클럽',kw:'스포츠클럽 정규수업 외 정규교육과정 외 체육 클럽 축구 농구 배드민턴 방과후학교스포츠클럽 리그',v:'plan',b:'read',law:'법 제32조①6호',pv:1,sv:1,
+ q:'방과후나 방학에 하는 학교스포츠클럽도 심의를 받아야 하나요?',
+ a:'네, 받는 것이 맞습니다. 정규수업이 끝난 뒤나 방학에 하는 교육활동은 심의 사항입니다.',
+ why:'법은 ‘정규학습시간 종료 후 또는 방학기간 중의 교육활동’을 심의 사항으로 정합니다. 스포츠클럽이라는 이름이 조문에 따로 나오지는 않지만 활동 시간으로 보면 여기에 들어갑니다.',
+ todo:['클럽마다 따로 올리지 말고 스포츠클럽 연간 운영계획이나 학교교육과정 운영계획에 넣어 한 번에 심의받기','계획에 종목, 대상, 시간, 지도자, 안전 대책, 비용을 적기','학교체육소위원회가 있으면 먼저 협의하기']},
+{k:'after',c:0,n:'방과후학교·늘봄 프로그램',kw:'방과후 늘봄학교 돌봄 선택형 프로그램 위탁강사 교재 재료비 초등돌봄교실',v:'need',b:'law',law:'법 제32조①6호',pv:1,sv:1,
+ q:'방과후학교와 늘봄 프로그램은 심의를 받아야 하나요?',
+ a:'네. 운영하기 전에 연간 운영계획을 심의받아야 합니다.',
+ why:'법이 정한 심의 사항입니다. 광주 방과후학교 길라잡이(2024)도 사전 심의를 필수로 보고, 제안서 평가위원회로 대신할 수 없다고 안내합니다.',
+ todo:['연간 운영계획을 12월~2월 회의에 올리기','프로그램별 교재·재료비도 함께 심의받기','위탁 계약은 심의를 마친 뒤에 하기','심의한 내용이 바뀌면 다시 심의하기'],re:/방과후학교|늘봄/},
+{k:'sports-gap',c:0,n:'아침·점심시간 스포츠클럽',kw:'틈새 체육 중간놀이 아침운동 점심 쉬는시간 스포츠클럽',v:'split',b:'read',law:'법 제32조①3호·6호',
+ q:'아침이나 점심시간에 하는 스포츠클럽도 심의를 받아야 하나요?',
+ a:'조문에 딱 들어맞지 않아 학교마다 판단이 다를 수 있습니다. 운영계획에 함께 넣어 두면 안전합니다.',
+ why:'6호는 ‘정규학습시간 종료 후 또는 방학기간 중’이라고 적고 있어 아침·점심시간은 문구에 바로 들어가지 않습니다. 다만 학교 전체 계획으로 운영한다면 3호(교육과정의 운영방법)로 볼 수 있습니다.',
+ todo:['방과후 스포츠클럽과 함께 운영한다면 같은 계획에 넣어 심의받기','학부모가 내는 돈이 있으면 반드시 심의받기']},
+{k:'club',c:0,n:'자율동아리(방과후)',kw:'동아리 학생 동아리 자율동아리 방과후 동아리',v:'plan',b:'read',law:'법 제32조①6호',pv:1,sv:1,
+ q:'방과후에 하는 자율동아리도 심의를 받아야 하나요?',
+ a:'동아리마다 안건을 만들 필요는 없지만, 자율동아리 운영계획은 학교교육과정 계획에 넣어 함께 심의받는 것이 좋습니다.',
+ why:'자율동아리는 학교교육계획에 따라 구성하고, 정규수업이 끝난 뒤에 활동하면 6호의 교육활동으로 볼 수 있습니다.',
+ todo:['학교교육과정 운영계획에 동아리 운영 원칙을 한 항목으로 넣기','개별 동아리 계획은 학교장 승인으로 처리하기']},
+{k:'vacation',c:0,n:'방학 캠프·방학 중 프로그램',kw:'방학 캠프 영어캠프 과학캠프 독서캠프 여름방학 겨울방학 계절학교',v:'plan',b:'law',law:'법 제32조①6호',pv:1,sv:1,
+ q:'방학 중 캠프나 프로그램도 심의를 받아야 하나요?',
+ a:'네. 방학기간 중의 교육활동은 심의 사항입니다.',
+ why:'법에 ‘방학기간 중의 교육활동’이라고 적혀 있습니다. 비용을 학교가 모두 내더라도 심의 사항입니다.',
+ todo:['6월과 12월 회의에 방학 중 교육활동 계획을 묶어서 올리기','갑자기 생긴 사업이면 시작하기 전에 임시회에서 심의받기']},
+{k:'basic',c:0,n:'기초학력 보충 프로그램(방과후·방학)',kw:'기초학력 교과보충 학습도움닫기 학습코칭 두드림 책임교육학년 보충학습 채움',v:'plan',b:'guide',law:'법 제32조①6호',pv:1,
+ q:'방과후나 방학에 하는 기초학력 보충도 심의를 받아야 하나요?',
+ a:'네. 방과후나 방학에 지도한다면 심의를 받습니다.',
+ why:'교육부 2024 학교체육 기본계획은 최소 성취수준 보장지도를 설명하면서, 방과후·방학 중 지도는 6호에 따라 심의가 필요하다고 안내합니다. 기초학력 보충도 시간이 같으므로 똑같이 볼 수 있습니다.',
+ todo:['기초학력 책임지도 계획 하나로 묶어 심의받기','수업 시간 안에서만 지도한다면 학교교육과정 운영계획에 넣기'],re:/기초학력|도움닫기|코칭|교과보충|채움/},
+{k:'weekend',c:0,n:'토요일·휴일 프로그램',kw:'토요 토요일 주말 일요일 휴일 공휴일 토요스포츠데이',v:'split',b:'read',law:'법 제32조①5호·6호',pv:1,
+ q:'토요일이나 휴일에 하는 프로그램도 심의를 받아야 하나요?',
+ a:'조문에 토요일이 따로 적혀 있지 않지만, 정규수업 밖의 교육활동이므로 심의를 받아 두는 편이 안전합니다.',
+ why:'6호는 ‘정규학습시간 종료 후 또는 방학기간 중’이라고만 적고 있습니다. 학부모가 돈을 낸다면 5호에 해당해 분명히 심의 사항입니다.',
+ todo:['방과후·방학 계획에 주말 활동까지 함께 적기','안전 지도와 차량 계획을 자료에 넣기']},
+{k:'gifted',c:0,n:'영재학급 운영',kw:'영재 영재교육 영재학급 지역공동영재학급',v:'need',b:'guide',law:'법 제32조①5호·6호',pv:1,
+ q:'영재학급 운영도 심의를 받아야 하나요?',
+ a:'방과후·방학에 운영하거나 학부모가 비용을 낸다면 심의를 받습니다.',
+ why:'운영 시간과 비용이 모두 심의 사항에 닿습니다. 경기 영재교육 실무편람(2024)도 학교운영위원회 심의 자료를 따로 싣고 있습니다.',
+ todo:['운영계획과 학부모 부담 경비를 함께 올리기','설치 승인 절차는 교육청 영재교육 담당에 확인하기']},
+{k:'youth',c:0,n:'청소년단체 활동',kw:'스카우트 아람단 우주정보소년단 RCY 청소년단체',v:'plan',b:'guide',law:'법 제32조①5호·6호',pv:1,
+ q:'청소년단체 활동도 심의를 받아야 하나요?',
+ a:'학교가 운영하는 활동이라면 방과후·방학 활동 계획에 넣어 심의받습니다.',
+ why:'길잡이의 연간 예시는 여름방학 중 교육과정 운영계획에 청소년단체 활동을 포함합니다. 회비나 야영비를 학부모가 내면 5호에도 해당합니다.',
+ todo:['학교가 운영하는지, 지역 단체가 운영하는지 먼저 구분하기','지역 단체가 학교 밖에서 스스로 운영한다면 학교의 심의 안건으로 보기 어려움']},
+{k:'team',c:0,n:'학교운동부',kw:'운동부 육성종목 전지훈련 합숙 대회 출전 운동부지도자 학생선수',v:'need',b:'law',law:'법 제32조①12호',
+ q:'학교운동부 운영도 심의를 받아야 하나요?',
+ a:'네. 운동부의 구성과 운영은 법에 따로 적힌 심의 사항입니다.',
+ why:'스포츠클럽과 달리 운동부는 조문에 이름이 나옵니다. 교육부 2024 학교체육 기본계획은 학부모 부담금과 전지훈련도 심의를 거치도록 안내합니다.',
+ todo:['운영계획을 세워 학년 초에 심의받기','학부모 부담금은 심의를 거쳐 학교회계에 넣기','대회가 바뀌거나 취소되면 서면보고로 처리하기(2026 간소화 안내)']},
+
+{k:'curri',c:1,n:'학교교육과정 운영계획',kw:'교육과정 교육계획 학교교육계획서 시수 편성',v:'need',b:'law',law:'법 제32조①3호',
+ q:'학교교육과정 운영계획은 심의를 받아야 하나요?',
+ a:'네. 새 학년도가 시작되기 전에 심의를 받습니다.',
+ why:'‘학교교육과정의 운영방법’은 법이 정한 심의 사항입니다. 이 계획에 자세히 담아 두면 한 해 동안 따로 올릴 안건이 줄어듭니다.',
+ todo:['2월 회의에 올리기','행사, 동아리, 스포츠클럽, 체험학습 계획을 함께 담기'],re:/학교교육과정/},
+{k:'sports-in',c:1,n:'정규수업 안의 학교스포츠클럽',kw:'창체 동아리 교육과정 내 스포츠클럽 창의적 체험활동',v:'plan',b:'read',law:'법 제32조①3호',
+ q:'정규수업 시간에 하는 스포츠클럽은 따로 심의를 받아야 하나요?',
+ a:'따로 안건을 만들 필요는 없습니다. 학교교육과정 운영계획에 들어 있으면 함께 심의한 것입니다.',
+ why:'창의적 체험활동의 동아리 시간에 하는 스포츠클럽은 교육과정 운영의 한 부분입니다.',
+ todo:['학교교육과정 운영계획에 시간과 종목이 들어 있는지 확인하기','외부 강사비나 학부모 부담이 생기면 그 부분도 자료에 적기']},
+{k:'trip',c:1,n:'현장체험학습',kw:'체험학습 소풍 견학 버스 1일형 현장학습',v:'need',b:'law',law:'법 제32조①5호, 광주 조례 제11조①',pv:1,sv:1,
+ q:'현장체험학습은 심의를 받아야 하나요?',
+ a:'네. 학부모가 입장료나 차량비를 낸다면 반드시 심의를 받습니다.',
+ why:'학부모 경비 부담 사항은 심의 사항입니다. 경비를 학교가 모두 내더라도 교육과정 운영의 하나이므로 연간 계획으로 함께 심의받습니다.',
+ todo:['2월이나 4월 회의에 학년별 계획을 묶어서 올리기','날짜만 바뀌면 다시 심의하지 않고 서면보고하기'],re:/현장체험학습/},
+{k:'freetrip',c:1,n:'돈이 들지 않는 도보 체험학습',kw:'도보 현장학습 동네 나들이 무료 체험 학교 밖 수업 공원',v:'plan',b:'read',law:'법 제32조①3호',
+ q:'경비가 들지 않는 도보 체험학습도 심의를 받아야 하나요?',
+ a:'교육과정 운영의 하나로 보고 연간 계획에 넣어 함께 심의받으면 됩니다.',
+ why:'학부모 경비가 없으니 5호에는 해당하지 않습니다. 경기 학교운영위원회 업무편람(2026)은 이런 활동을 교육과정 운영방법 조항으로 설명합니다.',
+ todo:['학교교육과정이나 체험학습 연간 계획에 ‘도보 체험’을 함께 적기']},
+{k:'camp',c:1,n:'수학여행·수련활동',kw:'수학여행 수련회 야영 숙박형 체험학습 소규모테마형',v:'need',b:'law',law:'법 제32조①5호·6호',pv:1,sv:1,
+ q:'수학여행과 수련활동은 심의를 받아야 하나요?',
+ a:'네. 수련활동과 학부모 경비 부담이 모두 법이 정한 심의 사항입니다.',
+ why:'심의 전에 학부모 의견도 꼭 들어야 합니다.',
+ todo:['장소, 일정, 경비, 안전 대책을 자료에 넣기','취소하거나 경비가 크게 바뀌면 다시 심의받기'],re:/수학여행|수련/},
+{k:'event',c:1,n:'운동회·학예회 같은 학교 행사',kw:'운동회 체육대회 학예회 예술제 축제 졸업식 입학식 행사',v:'plan',b:'read',law:'법 제32조①3호',
+ q:'운동회나 학예회도 심의를 받아야 하나요?',
+ a:'학교교육과정 운영계획에 들어 있으면 따로 심의받지 않아도 됩니다.',
+ why:'행사는 교육과정 운영의 하나입니다. 경기 학교운영위원회 업무편람(2026)은 학년 초에 대략이라도 심의했다면 다시 심의할 필요가 없다고 봅니다.',
+ todo:['연간 행사 일정을 학교교육과정 계획에 넣기','학부모가 돈을 내게 되면 새로 심의받기','날짜만 바뀌면 서면보고하기']},
+{k:'holiday',c:1,n:'재량휴업일·학사일정',kw:'재량휴업 휴업일 수업일수 방학 날짜 개학 학사일정 임시공휴일 단기방학',v:'need',b:'law',law:'시행령 제45조②, 제47조①',
+ q:'재량휴업일과 학사일정은 심의를 받아야 하나요?',
+ a:'네. 수업일수와 휴업일은 심의를 거쳐 정합니다. 임시공휴일만 예외입니다.',
+ why:'시행령이 수업일수와 휴업일을 정할 때 심의를 거치도록 합니다. 2026년 4월 시행령 개정으로, 갑자기 지정된 임시공휴일을 휴업일로 정할 때는 심의하지 않아도 됩니다.',
+ todo:['새 학년도 학사일정을 2월 회의에서 학교교육과정과 함께 심의받기','임시공휴일에 수업이나 행사를 하려면 의견수렴과 심의를 거치기'],re:/학사일정|임시공휴일/},
+{k:'autonomy',c:1,n:'학교자율시간',kw:'학교자율시간 자율시간 활동 개설 과목 개설 2022 개정',v:'need',b:'guide',law:'법 제32조①3호',
+ q:'학교자율시간 운영은 심의를 받아야 하나요?',
+ a:'네. 새 학년도가 시작되기 전에 심의를 받습니다.',
+ why:'경기도교육청 안내(2025)는 자율시간 활동을 학교운영위원회 심의와 학교장 승인을 거쳐 운영하도록 합니다. 절차는 시·도 지침을 따르세요.',
+ todo:['학교교육과정 운영계획과 함께 심의받을 수 있는지 시·도 지침 확인하기','활동 이름, 학년, 시수가 바뀌면 다시 심의받기'],re:/자율시간/},
+{k:'textbook',c:1,n:'교과서 선정',kw:'교과서 교과용도서 검정 인정 교재 선정',v:'need',b:'law',law:'법 제32조①4호',
+ q:'교과서를 고를 때도 심의를 받아야 하나요?',
+ a:'네. 교과용 도서와 교육 자료의 선정은 법이 정한 심의 사항입니다.',
+ why:'교사들이 먼저 검토해 순위를 정하고, 그 결과를 안건으로 올립니다.',
+ todo:['교과서 주문 일정에 맞춰 보통 10월 회의에 올리기'],re:/교과용도서|교과서/},
+{k:'sw',c:1,n:'학습지원 소프트웨어·AI 도구',kw:'소프트웨어 앱 에듀테크 AI 인공지능 패들렛 캔바 코스웨어 구독 프로그램 개인정보',v:'need',b:'law',law:'법 제29조의2',
+ q:'수업에 쓰는 앱이나 AI 도구도 심의를 받아야 하나요?',
+ a:'네. 교육자료로 선정하려면 교육부 기준을 확인하고 심의를 받아야 합니다.',
+ why:'2026년 3월부터 적용되는 법 개정 내용입니다. 학생 개인정보를 다루거나 교과 성취기준과 관련된 콘텐츠를 담아 학교 교육과정용으로 보급된 소프트웨어가 대상입니다.',
+ todo:['교원 의견을 모아 쓸 도구를 정하기','필수기준(개인정보 보호) 충족 여부를 확인하기','여러 도구를 한 안건으로 묶어 올리기'],re:/소프트웨어/},
+{k:'guest',c:1,n:'수업 시간의 외부 강사·찾아오는 프로그램',kw:'외부강사 외부 강사 찾아가는 교육 특강 협력수업 기관 연계 무료 공연',v:'split',b:'read',law:'법 제32조①3호',
+ q:'수업 시간에 외부 강사를 부를 때도 심의를 받아야 하나요?',
+ a:'법에 따로 적힌 조항은 없습니다. 시·도 지침이 정하고 있을 수 있으니 확인하세요.',
+ why:'교육과정 운영의 하나이므로 학교교육과정 계획에 들어 있으면 따로 안건을 만들지 않아도 된다고 볼 수 있습니다.',
+ todo:['시·도교육청의 외부 강사 운영 지침 확인하기','학부모가 돈을 내면 반드시 심의받기','강사 자격과 범죄경력 조회는 별도로 챙기기']},
+
+{k:'fee',c:2,n:'학부모가 돈을 내는 모든 활동',kw:'학부모 부담 경비 수익자부담 참가비 교재비 재료비 준비물 돈 비용 걷',v:'need',b:'law',law:'법 제32조①5호',pv:1,
+ q:'학부모가 적은 돈만 내는 활동도 심의를 받아야 하나요?',
+ a:'네. 금액이 작아도 학부모가 내는 돈이면 심의를 받습니다.',
+ why:'소액이라는 이유로 학교장에게 맡기고 나중에 보고만 하는 방식은 안 됩니다.',
+ todo:['심의 전에 가정통신문 등으로 학부모 의견 듣기','금액은 상한선으로 심의받아 두면 작은 변동에 다시 심의하지 않아도 됨'],re:/교재비|교재 및 재료|소요 경비/},
+{k:'uniform',c:2,n:'교복·체육복',kw:'교복 체육복 생활복 공동구매',v:'need',b:'law',law:'법 제32조①5호',pv:1,
+ q:'교복과 체육복은 어디까지 심의하나요?',
+ a:'입을지 말지, 색상·디자인, 가격 상한선을 심의합니다. 업체 선정과 계약은 심의 대상이 아닙니다.',
+ why:'경기 학교운영위원회 업무편람(2026)은 구입처 결정과 계약, 교복을 입는 시기는 학교장이 정할 일로 봅니다.',
+ todo:['심의 전에 학부모 의견 듣기','원단 혼용률 같은 사양만 바뀌면 서면보고하기(2026 간소화 안내)']},
+{k:'album',c:2,n:'졸업앨범',kw:'졸업앨범 앨범 졸업사진',v:'need',b:'law',law:'법 제32조①5호',pv:1,
+ q:'졸업앨범은 어디까지 심의하나요?',
+ a:'만들지 말지, 사양, 가격 상한선을 심의합니다. 업체 선정과 계약은 학교장 권한입니다.',
+ why:'학부모 경비 부담 사항입니다. 심의 범위는 경기 학교운영위원회 업무편람(2026)을 참고했습니다.',
+ todo:['4월 회의에 제작 계획 올리기','최종 부수만 바뀌면 서면보고하기(2026 간소화 안내)'],re:/졸업앨범/},
+{k:'meal',c:2,n:'학교급식',kw:'급식 급식비 우유급식 식단 식재료',v:'need',b:'law',law:'법 제32조①10호',pv:1,sv:1,
+ q:'학교급식은 심의를 받아야 하나요?',
+ a:'네. 급식 운영계획과 급식비는 심의 사항입니다.',
+ why:'국·공립학교는 급식소위원회를 꼭 두고 미리 살펴봅니다.',
+ todo:['2월 회의에 급식 운영계획 올리기','방학 중 급식을 하면 따로 심의받기'],re:/급식/},
+{k:'buy',c:2,n:'물품 구입처·업체 선정과 계약',kw:'물품 구매 구입 업체 계약 수의계약 입찰 견적 비품',v:'no',b:'guide',law:'',
+ q:'물품을 어디서 살지도 심의를 받아야 하나요?',
+ a:'아닙니다. 구입처를 정하고 계약하는 일은 학교장 권한입니다.',
+ why:'경기 학교운영위원회 업무편람(2026)의 안내입니다. 학교운영위원회는 예산안을 심의할 때 사업 내용을 살펴봅니다.',
+ todo:['예산안에 들어 있는 사업인지 확인하기','위원이 관련된 업체와 거래하지 않도록 살피기']},
+{k:'works',c:2,n:'학교 시설 공사',kw:'공사 리모델링 보수 화장실 도색 환경개선',v:'no',b:'guide',law:'',
+ q:'학교 시설 공사도 심의를 받아야 하나요?',
+ a:'공사 자체는 심의 대상이 아닙니다.',
+ why:'경기 학교운영위원회 업무편람(2026)의 안내입니다. 학교운영위원회에 안건으로 올렸다면 심의할 수 있고, 위원이 공사를 건의할 수도 있습니다.',
+ todo:['공사비가 들어간 예산안·추경안은 심의받기']},
+
+{k:'rule',c:3,n:'학칙·학생생활규정',kw:'학칙 학교규칙 생활규정 생활규칙 학교헌장 두발 복장 규정 개정',v:'need',b:'law',law:'법 제32조①1호',pv:1,sv:1,
+ q:'학칙이나 학생생활규정을 고칠 때 심의를 받아야 하나요?',
+ a:'네. 사립학교는 자문을 받습니다.',
+ why:'학교헌장과 학칙의 제정·개정은 법이 정한 심의 사항입니다. 학생생활규정도 학칙에 들어갑니다.',
+ todo:['학생·학부모·교원 의견을 먼저 듣기','고친 내용을 학교 홈페이지와 가정통신문으로 알리기'],re:/생활규정|생활규칙|학교규칙|학교 규칙/},
+{k:'phone',c:3,n:'휴대전화·스마트기기 사용 기준',kw:'휴대폰 핸드폰 스마트폰 스마트워치 수거 보관 휴대전화',v:'need',b:'read',law:'법 제20조의5, 제32조①1호',pv:1,sv:1,
+ q:'휴대전화 사용 기준을 정할 때도 심의를 받아야 하나요?',
+ a:'네. 학칙으로 정하는 내용이라 학칙 개정 심의를 받습니다.',
+ why:'수업 중 사용은 법이 금지하고, 거두어 보관하는 방법이나 쉬는 시간 사용 같은 기준은 학칙으로 정합니다.',
+ todo:['학생생활규정 개정안으로 올리기','학생·학부모 의견을 함께 듣기'],re:/생활규칙/},
+{k:'budget',c:3,n:'예산·추경·결산',kw:'예산 추경 추가경정 결산 본예산 학교회계',v:'need',b:'law',law:'법 제32조①2호',
+ q:'추가경정예산도 심의를 받아야 하나요?',
+ a:'네. 본예산, 추가경정예산, 결산 모두 심의를 받습니다.',
+ why:'학교의 예산안과 결산은 법이 정한 심의 사항이고, 학교장만 낼 수 있습니다.',
+ todo:['본예산은 회계연도 시작 30일 전까지 내기','결산은 회계연도가 끝난 뒤 2개월 안에 내기'],re:/추가경정|결산|본예산/},
+{k:'donate',c:3,n:'기부금·기부 물품(학교발전기금)',kw:'기부 기부금 기탁 찬조 후원 발전기금 장학금 물품 기증 모금',v:'need',lb:'심의·의결 필요',b:'law',law:'법 제32조③, 시행령 제64조',
+ q:'기부금이나 기부 물품을 받을 때 심의가 필요한가요?',
+ a:'네. 학교발전기금은 심의에 그치지 않고 의결까지 받아야 합니다.',
+ why:'발전기금을 모으고 쓰는 일은 학교운영위원회가 정합니다. 경기 학교운영위원회 업무편람(2026)은 학부모회가 발전기금을 모금할 수 없다고 안내합니다.',
+ todo:['운용계획을 세워 심의·의결받은 뒤에 쓰기','분기마다 집행 내용을 학운위에 서면으로 보고하기','5월 말까지 결산, 관할청 보고, 학부모 통지 마치기'],re:/발전기금/},
+{k:'safety',c:3,n:'학교안전사고 예방계획',kw:'안전 안전계획 안전교육 안전사고',v:'need',b:'law',law:'학교안전법 제4조',
+ q:'학교 안전계획도 심의를 받아야 하나요?',
+ a:'네. 학교안전사고 예방에 관한 학교계획은 심의 대상입니다.',
+ why:'「초·중등교육법」이 아니라 학교안전법이 정한 심의 사항입니다.',
+ todo:['보통 2월 회의에 새 학년도 계획 올리기'],re:/안전사고/},
+
+{k:'invite',c:4,n:'초빙교사·공모교장',kw:'초빙교사 교장공모 공모교장 교장 초빙',v:'need',b:'law',law:'법 제32조①7호·8호',
+ q:'초빙교사와 공모교장은 심의를 받아야 하나요?',
+ a:'네. 사립학교만 빼고 심의를 받습니다.',
+ why:'공모교장의 공모 방법·임용·평가와 초빙교사 추천은 법이 정한 심의 사항입니다.',
+ todo:['교육청 인사 일정에 맞춰 회의 날짜 잡기'],re:/초빙/},
+{k:'lecturer',c:4,n:'강사 채용',kw:'강사 시간강사 기초학력 전담강사 영어회화전문강사 디지털튜터 보건인턴 채용 재계약',v:'split',b:'read',law:'시·도 지침',
+ q:'강사를 채용할 때도 심의를 받아야 하나요?',
+ a:'강사 채용을 심의 사항으로 적은 조항은 법 제32조에 없습니다. 사업 지침이 요구하는지 확인하세요.',
+ why:'실제 학교에서는 강사운영규정과 강사 채용·운영 계획을 안건으로 자주 올립니다. 방과후·늘봄 강사는 운영계획에 들어가므로 심의를 받아야 합니다.',
+ todo:['사업 공문에 ‘학운위 심의’가 적혀 있는지 보기','강사운영규정을 2월에 한 번 심의받아 두기','방과후·늘봄 위탁 계약은 심의 전에 맺지 않기'],re:/강사운영|강사 운영|전담강사|시간강사|지도강사/},
+{k:'violence',c:4,n:'학교폭력 전담기구 학부모위원',kw:'학교폭력 전담기구 학폭 학부모 구성원 추천',v:'need',lb:'학운위 추천 필요',b:'law',law:'학교폭력예방법 시행령 제16조①',
+ q:'학교폭력 전담기구 학부모는 학교운영위원회를 거쳐야 하나요?',
+ a:'네. 학교운영위원회가 추천한 사람 중에서 학교장이 위촉합니다.',
+ why:'심의가 아니라 추천 절차입니다. 학부모는 전담기구 구성원의 3분의 1 이상이어야 합니다.',
+ todo:['희망하는 학부모를 먼저 모집하기','첫 회의에서 추천받고 학교장이 위촉하기'],re:/전담기구/},
+{k:'checkup',c:4,n:'학생 건강검진 기관',kw:'건강검진 검진기관 병원 1학년 4학년 구강검진',v:'split',lb:'받을 수 있음(선택)',b:'guide',law:'학교건강검사규칙 제5조의2',
+ q:'건강검진 기관을 정할 때 심의를 받아야 하나요?',
+ a:'꼭 받아야 하는 것은 아닙니다. 심의나 자문을 받을 수 있습니다.',
+ why:'규칙이 선택할 수 있게 정하고 있습니다. 실제 학교에서는 4월 안건으로 올리는 경우가 있습니다.',
+ todo:['4월 회의가 있으면 함께 올려 투명하게 정하기'],re:/검진/},
+{k:'facility',c:4,n:'학교 시설 개방·체육시설 사용단체',kw:'시설 개방 체육관 운동장 강당 대관 대여 동호회 배드민턴 사용허가',v:'split',b:'read',law:'시·도 규칙, 학교 규정',
+ q:'체육관이나 운동장을 빌려줄 때도 심의를 받아야 하나요?',
+ a:'법 제32조에는 없습니다. 시·도 시설 개방 규칙과 우리 학교 규정을 확인하세요.',
+ why:'여러 단체가 신청하면 다툼이 생기기 쉬워, 실제 학교에서는 해마다 사용단체 선정을 안건으로 올리고 있습니다.',
+ todo:['시·도 ‘학교시설 개방’ 규칙과 교육청 지침 확인하기','사용단체 선정 기준을 정해 2월 회의에 올리기'],re:/체육시설/},
+{k:'cctv-class',c:4,n:'교실 안 CCTV 설치',kw:'CCTV 씨씨티비 교실 카메라 영상정보처리기기',v:'need',b:'guide',law:'시행령(영상정보처리기기 조항)',pv:1,sv:1,
+ q:'교실에 CCTV를 달려면 심의를 받아야 하나요?',
+ a:'네. 학생·학부모·교직원 의견을 듣고 심의를 거쳐야 설치할 수 있습니다.',
+ why:'교실은 CCTV를 꼭 달아야 하는 장소가 아닙니다. 교육부는 2026년 개정 때 의견수렴과 심의를 거치면 설치할 수 있다고 설명했습니다.',
+ todo:['설치 목적과 촬영 범위를 적어 의견 듣기','시행령 원문과 교육청 지침을 확인하기']},
+{k:'cctv-hall',c:4,n:'출입문·복도·계단 CCTV 설치',kw:'CCTV 씨씨티비 복도 계단 현관 카메라 영상정보처리기기',v:'split',b:'guide',law:'시행령(영상정보처리기기 조항)',
+ q:'복도나 계단에 CCTV를 달 때도 심의를 받아야 하나요?',
+ a:'꼭 설치해야 하는 장소로 정해진 곳입니다. 심의까지 필요한지는 교육청 지침을 확인하세요.',
+ why:'교육부는 2026년에 출입문, 복도, 계단을 필수 설치 장소로 정하는 시행령 개정안을 내고 9월 11일 시행한다고 안내했습니다.',
+ todo:['시행령 원문과 교육청 지침 확인하기','개인정보 보호법에 따른 의견수렴과 안내판 설치 챙기기']},
+{k:'staff',c:4,n:'업무분장·담임 배정',kw:'업무분장 담임 배정 보직교사 부장 인사자문위원회 교원 인사',v:'no',b:'read',law:'',
+ q:'업무분장이나 담임 배정도 심의를 받아야 하나요?',
+ a:'아닙니다. 학교장이 정하는 교내 인사입니다.',
+ why:'법 제32조의 심의 사항에 없습니다. 보통 교원 인사자문위원회의 의견을 듣고 정합니다.',
+ todo:['교내 인사 규정에 정한 절차를 따르기']},
+{k:'personal',c:4,n:'학생 개인의 교외체험학습 승인',kw:'교외체험학습 가족여행 개인체험학습 신청서 보고서 출석인정 승인 허가',v:'no',b:'read',law:'',
+ q:'학생 개인의 교외체험학습 신청도 심의하나요?',
+ a:'아닙니다. 학칙에 정한 기준에 따라 학교장이 허가합니다.',
+ why:'학생 한 명의 신청은 학교운영위원회가 다룰 일이 아닙니다. 다만 허용 일수 같은 기준을 바꾸려면 학칙 개정 심의를 받아야 합니다.',
+ todo:['학칙에 정한 신청 기한과 허용 일수 확인하기']},
+{k:'volunteer',c:4,n:'학부모 봉사·녹색학부모 모집',kw:'녹색어머니 녹색학부모 교통봉사 학부모 봉사 도서관 봉사 급식 모니터링',v:'no',b:'read',law:'',
+ q:'녹색학부모 같은 봉사자를 모집할 때도 심의를 받아야 하나요?',
+ a:'아닙니다. 법 제32조의 심의 사항에 없습니다.',
+ why:'학부모가 스스로 참여하는 봉사입니다. 운영 방식을 크게 바꾸고 싶다면 제안·건의 사항으로 의견을 들어 볼 수 있습니다.',
+ todo:['학부모회와 먼저 의논하기']},
+{k:'pta',c:4,n:'학부모회 활동',kw:'학부모회 총회 임원 학부모회 예산 회비',v:'no',b:'read',law:'',
+ q:'학부모회 활동도 심의를 받아야 하나요?',
+ a:'아닙니다. 학부모회가 스스로 정합니다.',
+ why:'학부모회는 시·도 조례에 따른 별도 조직입니다. 다만 학부모회 활동비가 학교 예산에 들어 있으면 예산안으로 함께 심의합니다.',
+ todo:['학부모회 이름으로 발전기금을 모금하지 않기']},
+
+{k:'again',c:5,n:'학년 초 계획에 들어 있는 활동',kw:'재심의 다시 심의 이미 심의 학년초 연간계획 세부계획',v:'no',lb:'다시 심의하지 않아도 됨',b:'guide',law:'',
+ q:'학년 초에 심의받은 계획에 들어 있는 활동도 다시 심의를 받아야 하나요?',
+ a:'아닙니다. 학년 초에 대략이라도 심의했다면 다시 받지 않아도 됩니다.',
+ why:'경기 학교운영위원회 업무편람(2026)의 안내입니다. 다만 방과후·방학 활동이나 학부모 부담 경비가 새로 생겼거나 안전 문제 등으로 사정이 바뀌었다면 심의를 받아야 합니다.',
+ todo:['처음 심의받은 자료에 그 활동이 들어 있는지 확인하기','새로 생긴 비용이 없는지 보기']},
+{k:'change',c:5,n:'심의한 행사의 날짜만 바뀐 경우',kw:'날짜 변경 일정 변경 연기 우천 취소 서면보고',v:'no',lb:'서면보고로 처리',b:'guide',law:'시행령 제60조①',tool:'change',
+ q:'심의한 행사의 날짜만 바뀌었는데 다시 심의를 받아야 하나요?',
+ a:'아닙니다. 서면으로 보고하면 됩니다.',
+ why:'2026 간소화 안내의 서면보고 사례입니다. 목적, 대상, 예산이 바뀌면 다시 심의받아야 합니다.',
+ todo:['시행하기 전에 학교운영위원회에 서면보고하기','학생과 학부모에게 바뀐 날짜 알리기'],re:/날짜 변경/}
+];
+/* 묻고 답하기에 '심의 대상' 분류로 함께 보여 준다(자료는 위 NEED 하나만 고치면 됨) */
+NEED.forEach((x,i)=>QA.push({id:QA.length,g:'심의 대상',s:NEEDC[x.c],n:i+1,q:x.q,a:[x.a+'\n'+x.why+(x.law?'\n근거: '+x.law:'')],need:x.k}));
+
 </script>
 <script>
 (function(){
@@ -992,7 +1256,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},sget(k){try{return sessionStorage.getItem(k)}catch(e){return null}},sset(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
 
 const PAGES=[['home','홈'],['month','이 시기 점검'],['intro','처음이라면'],['compose','구성·선출'],['meeting','회의 운영'],['qa','묻고 답하기'],['law','법령·조례'],['tools','도구']];
-const TOOLNAMES={'tool-calc':'위원 정수·구성비 계산기','tool-notice':'회의 공고 기한 계산기','tool-change':'심의 후 변경 처리 판별기'};
+const TOOLNAMES={'tool-calc':'위원 정수·구성비 계산기','tool-notice':'회의 공고 기한 계산기','tool-change':'심의 후 변경 처리 판별기','tool-need':'심의 대상 판별기'};
 const SRC={g:['g','길잡이 예시'],r:['r','실제 학교'],l:['l','법정 기한']};
 const WD='일월화수목금토';
 const today=new Date();
@@ -1036,7 +1300,7 @@ function renderTabs(){
 }
 function render(){
  renderTabs();
- const f={home:pHome,month:pMonth,intro:pGuide,compose:pGuide,meeting:pGuide,qa:pQA,law:pLaw,tools:pTools,search:pSearch,'tool-calc':tCalc,'tool-notice':tNotice,'tool-change':tChange}[cur.page]||pHome;
+ const f={home:pHome,month:pMonth,intro:pGuide,compose:pGuide,meeting:pGuide,qa:pQA,law:pLaw,tools:pTools,search:pSearch,'tool-calc':tCalc,'tool-notice':tNotice,'tool-change':tChange,'tool-need':tNeed}[cur.page]||pHome;
  f();
  document.title=(cur.page==='home'?'':(PAGES.find(p=>p[0]===cur.page)||[0,TOOLNAMES[cur.page]||'검색'])[1]+' · ')+'학교운영위원회 한눈에';
 }
@@ -1082,9 +1346,10 @@ function pHome(){
  <section class="hero">
   <h1>학교운영위원회,<br>처음이어도 한눈에</h1>
   <p>위원을 뽑는 일부터 회의를 여는 일까지, 그리고 이 시기에 올라올 안건을 한곳에 모았습니다.</p>
-  <form class="sbox" id="hs" role="search"><input type="search" id="hq" placeholder="무엇이 궁금하세요?" aria-label="검색어" enterkeyhint="search"><button>찾기</button></form>
+  <form class="sbox" id="hs" role="search"><input type="search" id="hq" placeholder="예: 스포츠클럽도 심의 받아야 하나요?" aria-label="검색어" enterkeyhint="search"><button>찾기</button></form>
   <div class="qchips"><span>자주 찾는 말</span>${pop.map(q=>`<button data-go="search" data-arg="${q}">${q}</button>`).join('')}</div>
  </section>
+ ${needBox()}
  <section class="agenda" aria-label="이번 달 점검 안건">
   <div class="ahead"><div><h2 id="ag-h">${M.title}</h2><p>${M.lead}</p></div><span class="mbadge" aria-hidden="true">${M.name}</span></div>
   ${agendaList(curM,5)}
@@ -1111,6 +1376,7 @@ function pHome(){
  $('#hs').onsubmit=e=>{e.preventDefault();const v=$('#hq').value.trim();if(v)go('search',v)};
 }
 const ICON={
+ ask:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16294A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 8h8M8 12h4M11 16.5l2 2 4-4.5"/></svg>',
  clock:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16294A" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
  people:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16294A" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c1-3 3-5 6-5s5 2 6 5M14 15c3 0 5 2 7 5"/></svg>',
  swap:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16294A" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>'
@@ -1289,7 +1555,7 @@ window.addEventListener('resize',setHH);
 function jump(id){const el=document.getElementById('s-'+id);if(el){const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');}}
 
 /* ─── 묻고 답하기 ─── */
-const QGROUPS=[['all','전체'],['성격','성격'],['설치·구성','설치·구성'],['운영','운영']];
+const QGROUPS=[['all','전체'],['성격','성격'],['설치·구성','설치·구성'],['운영','운영'],['심의 대상','심의 대상']];
 function qaLabel(o){return `${o.g} ${o.n}`}
 function ansHtml(a,hl){
  return a.map(t=>t.split('\n').map(line=>{const sq=/^[②③④]/.test(line)&&/\?$/.test(line.trim());return `<p class="${sq?'sq':''}">${hl?hl(line):esc(line)}</p>`}).join('')).join('');
@@ -1299,18 +1565,18 @@ function pQA(){
  if(typeof cur.arg==='string'&&cur.arg.startsWith('#')){st.open=+cur.arg.slice(1);}
  const subs=st.g==='all'?[]:[...new Set(QA.filter(o=>o.g===st.g).map(o=>o.s).filter(Boolean))];
  app.innerHTML=`<h1>묻고 답하기</h1>
- <p class="lead">학교 현장에서 자주 나오는 질문 ${QA.length}개를 법령과 『2025 학교운영위원회 길잡이』를 참고해 쉬운 말로 새로 정리했습니다. 공식 지침이 아니며, 시·도 조례나 학교 규정이 따로 정하면 그것을 따릅니다.</p>
+ <p class="lead">학교 현장에서 자주 나오는 질문 ${QA.length}개를 법령과 『2025 학교운영위원회 길잡이』를 참고해 쉬운 말로 새로 정리했습니다. ‘심의 대상’ 분류는 조문과 교육청 자료를 바탕으로 따로 정리했습니다. 공식 지침이 아니며, 시·도 조례나 학교 규정이 따로 정하면 그것을 따릅니다.</p>
  <input type="search" id="qf" placeholder="문항 안에서 찾기" value="${esc(st.q)}" aria-label="문항 검색">
  <div class="fchips">${QGROUPS.map(([k,n])=>`<button data-g="${k}" class="${st.g===k?'on':''}">${n}</button>`).join('')}</div>
  ${subs.length?`<div class="fchips" style="margin-top:-6px">${['',...subs].map(s=>`<button data-s="${esc(s)}" class="${st.s===s?'on':''}">${s||'모두'}</button>`).join('')}</div>`:''}
  <div id="ql"></div>`;
  const draw=()=>{
-  const q=$('#qf').value.trim();st.q=q;
-  const terms=q?expand(q):null;
+  if(!$('#qf'))return;const q=$('#qf').value.trim();st.q=q;
   let list=QA.filter(o=>(st.g==='all'||o.g===st.g)&&(!st.s||o.s===st.s));
-  if(terms) list=list.filter(o=>matchAll(o.q+' '+o.a.join(' '),terms));
+  let terms=null,near=false;
+  if(q){hasWord('');const r=find(list.map(o=>entry({title:o.q,body:o.a.join(' '),kw:o.need?NEED.find(x=>x.k===o.need).kw:'',o})),q);terms=r.terms;near=r.near;list=r.list.map(e=>e.o)}
   const hl=terms?(s=>highlight(s,terms)):null;
-  $('#ql').innerHTML=list.length?`<div class="small muted" style="margin:0 0 8px">${list.length}문항</div>`+list.map(o=>`<details class="acc" id="qa-${o.id}" ${st.open===o.id?'open':''}><summary><span class="qn">${qaLabel(o)}</span><span>${hl?hl(o.q):esc(o.q)}</span></summary><div class="body ans">${o.s?`<div class="small muted">${esc(o.s)}</div>`:''}${ansHtml(o.a,hl)}</div></details>`).join(''):'<div class="empty">찾는 문항이 없습니다. 다른 낱말로 검색해 보세요.</div>';
+  $('#ql').innerHTML=list.length?`<div class="small muted" style="margin:0 0 8px">${near?'낱말이 모두 들어 있는 문항은 없어, 가까운 것부터 보여 드립니다.':list.length+'문항'}</div>`+list.map(o=>`<details class="acc" id="qa-${o.id}" ${st.open===o.id?'open':''}><summary><span class="qn">${qaLabel(o)}</span><span>${hl?hl(o.q):esc(o.q)}</span></summary><div class="body ans">${o.s?`<div class="small muted">${esc(o.s)}</div>`:''}${o.need?needBadge(NEED.find(x=>x.k===o.need)):''}${ansHtml(o.a,hl)}${o.need?`<button class="lnk" data-go="tool-need" data-arg="${o.need}">할 일과 실제 사례 보기</button>`:''}</div></details>`).join(''):'<div class="empty">찾는 문항이 없습니다. 다른 낱말로 검색해 보세요.</div>';
   if(st.open!=null){const el=document.getElementById('qa-'+st.open);if(el){setTimeout(()=>{el.scrollIntoView({block:'center'});el.classList.add('flash')},30)}st.open=null;}
  };
  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{go('qa',{g:b.dataset.g,s:'',q:$('#qf').value.trim(),open:null},{keepScroll:true})});
@@ -1355,6 +1621,7 @@ function pLaw(){
 function pTools(){
  app.innerHTML=`<h1>도구</h1><p class="lead">자주 헷갈리는 계산과 판단을 빠르게 확인하세요. 결과는 참고용이며 우리 학교 규정과 시·도 조례를 함께 확인하세요.</p>
  <div class="grid3" style="grid-template-columns:1fr">
+ <button class="tile" data-go="tool-need"><div class="ic">${ICON.ask}</div><b>심의 대상 판별기</b><span>활동 ${NEED.length}가지가 학운위 심의를 받아야 하는지, 근거와 할 일을 알려 줍니다.</span></button>
  <button class="tile" data-go="tool-notice"><div class="ic">${ICON.clock}</div><b>회의 공고 기한 계산기</b><span>회의 날짜를 넣으면 ‘7일 전까지’ 도착 마감일, 학부모 의견수렴 대상, 예산 기한을 알려 줍니다.</span></button>
  <button class="tile" data-go="tool-calc"><div class="ic">${ICON.people}</div><b>위원 정수·구성비 계산기</b><span>학생 수와 학교 유형으로 가능한 위원 수와 학부모·교원·지역위원 조합을 모두 보여 줍니다.</span></button>
  <button class="tile" data-go="tool-change"><div class="ic">${ICON.swap}</div><b>심의 후 변경 처리 판별기</b><span>심의한 내용이 바뀌었을 때 다시 심의할지, 서면보고로 될지, 심의를 생략할지 알려 줍니다.</span></button>
@@ -1461,6 +1728,84 @@ function tChange(){
  $('#co').onchange=draw;if(sel)draw();
 }
 
+/* ─── 도구4: 심의 대상 판별 ─── */
+const needBadge=x=>`<span class="rtype ${NEEDV[x.v][0]}">${x.lb||NEEDV[x.v][1]}</span>`;
+function needBox(){
+ const pick=[['sports-after','스포츠클럽'],['club','자율동아리'],['guest','외부 강사'],['donate','기부금'],['facility','체육관 개방'],['holiday','재량휴업일'],['sw','수업용 앱·AI']];
+ return `<section class="needbox" aria-labelledby="nb-h"><h2 id="nb-h">이거, 심의 받아야 하나요?</h2>
+ <p>활동을 고르면 심의가 필요한지, 근거 조문과 할 일이 무엇인지 알려 줍니다.</p>
+ <div class="fchips">${pick.map(([k,n])=>`<button data-go="tool-need" data-arg="${k}">${n}</button>`).join('')}</div>
+ <button class="btn small" data-go="tool-need">활동 ${NEED.length}가지에서 찾기</button> <button class="btn small ghost" data-go="tool-need" data-arg="ask">질문 5개로 판별하기</button></section>`;
+}
+function tNeed(){
+ if(cur.arg==='ask') return tNeedAsk();
+ const x=NEED.find(o=>o.k===cur.arg);
+ if(x) return tNeedOne(x);
+ const sv=store.sget('hw-need')||'';
+ app.innerHTML=`<h1>심의 대상 판별기</h1><p class="lead">활동 이름을 찾아 누르면 심의가 필요한지와 근거, 할 일을 볼 수 있습니다.</p>
+ <input type="search" id="nf" placeholder="예: 스포츠클럽, 기부, 체육관 대관" value="${esc(sv)}" aria-label="활동 이름 찾기">
+ <div class="legend nlg"><span>${needBadge({v:'need'})} 안건으로 올립니다</span><span>${needBadge({v:'plan'})} 심의는 받되 따로 안건을 만들지 않아도 됩니다</span><span>${needBadge({v:'split'})} 지침이나 학교 규정에 따라 다릅니다</span><span>${needBadge({v:'no'})} 학교장이 정합니다</span></div>
+ <div id="nl"></div>
+ <section class="nask"><h2>목록에 없는 활동인가요?</h2><p>질문 5개에 답하면 조문에 비추어 알려 줍니다.</p><button class="btn small" data-go="tool-need" data-arg="ask">질문으로 판별하기</button></section>`;
+ const draw=()=>{
+  if(!$('#nf'))return;const q=$('#nf').value.trim();store.sset('hw-need',q);
+  const r=q?find(NEED.map(o=>needEntry(o)),q):null;
+  const list=r?r.list.map(e=>e.need):NEED;
+  const row=o=>`<button data-go="tool-need" data-arg="${o.k}"><b>${esc(o.n)}</b>${needBadge(o)}</button>`;
+  $('#nl').innerHTML=!list.length?'<div class="empty">목록에 없는 활동입니다. 아래 질문으로 판별해 보세요.</div>':
+   r?`<div class="nlist">${list.map(row).join('')}</div>`:
+   NEEDC.map((c,i)=>`<h3 class="nh">${c}</h3><div class="nlist">${NEED.filter(o=>o.c===i).map(row).join('')}</div>`).join('');
+ };
+ let tm;$('#nf').oninput=()=>{clearTimeout(tm);tm=setTimeout(draw,150)};draw();
+}
+function needReal(x){
+ if(!x.re)return '';const out=[];
+ REAL.slice().reverse().forEach(r=>r.items.forEach(t=>{if(out.length<4&&r.k==='회의'&&!/유치원/.test(t)&&x.re.test(t))out.push([r,t])}));
+ return out.length?`<h3 class="nh">실제 학교에서는 이렇게 올렸습니다</h3><ul class="nreal">${out.map(([r,t])=>`<li>${esc(t)}<span>${fmtReal(r)}</span></li>`).join('')}</ul>`:'';
+}
+function tNeedOne(x){
+ const same=NEED.filter(o=>o.c===x.c&&o.k!==x.k).slice(0,5);
+ app.innerHTML=`<p class="small muted" style="margin:0 0 4px">심의 대상 판별기 · ${NEEDC[x.c]}</p><h1>${esc(x.n)}</h1>
+ <div class="result nres">${needBadge(x)}<div class="big">${esc(x.a)}</div><p>${esc(x.why)}</p>
+ <dl class="kv">${x.law?`<dt>근거</dt><dd>${esc(x.law)}${/^법 제32조/.test(x.law)?' <button class="lnk" data-go="law" data-arg="law">조문 보기</button>':''}</dd>`:''}
+ ${x.pv?'<dt>학부모 의견</dt><dd>심의 전에 미리 들어야 합니다(시행령 제59조의4).</dd>':''}${x.sv?'<dt>학생 의견</dt><dd>필요하면 학생 대표의 의견을 들을 수 있습니다.</dd>':''}</dl>
+ <h3 class="nh">할 일</h3><ul>${x.todo.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+ ${x.tool?`<p><button class="btn small" data-go="tool-${x.tool}">변경 처리 판별기 열기</button></p>`:x.v==='no'?'':`<p><button class="btn small" data-go="tool-notice">회의 공고 기한 계산하기</button></p>`}
+ ${needReal(x)}
+ <p class="note">${NEEDB[x.b]} 시·도 조례나 지침, 학교 규정이 따로 정하면 그것을 따릅니다.${x.v!=='no'?' 사립학교는 학칙은 자문만 하고, 공모교장과 초빙교사는 다루지 않습니다.':''}</p></div>
+ <h3 class="nh">비슷한 활동</h3><div class="nlist">${same.map(o=>`<button data-go="tool-need" data-arg="${o.k}"><b>${esc(o.n)}</b>${needBadge(o)}</button>`).join('')}</div>
+ <p style="margin-top:16px"><button class="btn small ghost" data-go="tool-need">다른 활동 찾기</button></p>`;
+}
+const ASKS=[
+ ['fee','학부모가 내는 돈이 있나요?','참가비, 재료비, 교재비, 차량비 등','학부모 경비 부담 사항(법 제32조①5호)'],
+ ['after','정규수업이 끝난 뒤나 방학에 학생들이 하는 활동인가요?','수련활동도 포함합니다','정규학습시간 종료 후·방학 중 교육활동과 수련활동(법 제32조①6호)'],
+ ['rule','학칙이나 학생생활규정을 새로 정하거나 고치나요?','','학교헌장·학칙의 제정 또는 개정(법 제32조①1호)'],
+ ['etc','예산, 교육과정 운영, 교과서·교육자료, 급식, 운동부, 기부금 가운데 하나에 관한 일인가요?','','법 제32조가 정한 심의 사항(2·3·4·10·12호, 발전기금은 ③항)'],
+ ['done','이미 심의받은 계획에 들어 있고, 내용과 비용이 그대로인가요?','','']
+];
+function tNeedAsk(){
+ let sv={};try{sv=JSON.parse(store.sget('hw-ask')||'{}')}catch(e){}
+ app.innerHTML=`<h1>질문으로 판별하기</h1><p class="lead">목록에 없는 활동을 법 제32조에 비추어 봅니다. 다섯 가지에 모두 답해 주세요.</p>
+ ${ASKS.map(([k,q,d],i)=>`<fieldset class="nq"><legend>${i+1}. ${q}</legend>${d?`<p class="small muted">${d}</p>`:''}<div class="seg">${[['y','예'],['n','아니요']].map(([v,t])=>`<label><input type="radio" name="a-${k}" value="${v}" ${sv[k]===v?'checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>`).join('')}
+ <div id="ares" aria-live="polite"></div><p style="margin-top:16px"><button class="btn small ghost" data-go="tool-need">활동 목록 보기</button> <button class="btn small ghost" id="aclr">답 지우기</button></p>`;
+ const draw=first=>{
+  const v={};ASKS.forEach(([k])=>{const e=document.querySelector(`input[name=a-${k}]:checked`);if(e)v[k]=e.value});
+  store.sset('hw-ask',JSON.stringify(v));
+  const left=ASKS.length-Object.keys(v).length;
+  if(left){$('#ares').innerHTML=left<ASKS.length?`<p class="small muted">질문 ${left}개가 남았습니다.</p>`:'';return}
+  const hit=ASKS.slice(0,4).filter(a=>v[a[0]]==='y');let t,b,p,todo;
+  if(!hit.length){t='a';b='심의 사항에 바로 걸리지 않음';p='법 제32조가 정한 심의 사항에 들어가지 않는 것으로 보입니다.';todo=['시·도 조례와 사업 공문에 ‘학운위 심의’가 적혀 있는지 확인하기','의견이 갈릴 만한 일이면 학교장이 심의를 요청하는 방법도 있음(광주 조례 제11조①7호)'];}
+  else if(v.done==='y'){t='a';b='다시 심의하지 않아도 됨';p='이미 심의한 계획대로 하면 됩니다.';todo=['심의받은 자료에 이 활동이 들어 있는지 다시 확인하기','날짜만 바뀌면 서면보고로 처리하기'];}
+  else if(hit.length===1&&hit[0][0]==='after'){t='b';b='연간계획에 넣어 함께 심의';p='정규수업 밖의 교육활동이라 심의를 받아야 합니다. 계획 하나에 묶어 올리면 됩니다.';todo=['심의 전에 학부모 의견 듣기','방과후·방학 활동 계획이나 학교교육과정 계획에 넣기','이미 학기 중이면 시작하기 전에 다음 회의나 임시회에 올리기'];}
+  else{t='c';b='심의 필요';p='시작하기 전에 안건으로 올리세요.';todo=[(v.fee==='y'||v.after==='y'||v.rule==='y')?'심의 전에 학부모 의견 듣기':'급식처럼 학부모 의견을 미리 들어야 하는 안건인지 확인하기','회의 7일 전까지 안건 자료 보내기','기부금이면 심의에 그치지 않고 의결까지 받기'].filter((x,i)=>i<2||v.etc==='y');}
+  $('#ares').innerHTML=`<div class="result nres"><span class="rtype ${t}">${b}</span><div class="big">${p}</div>${hit.length?`<h3 class="nh">해당하는 심의 사항</h3><ul>${hit.map(a=>`<li>${a[3]}</li>`).join('')}</ul>`:''}<h3 class="nh">할 일</h3><ul>${todo.map(x=>`<li>${x}</li>`).join('')}</ul>${t==='c'||t==='b'?'<p><button class="btn small" data-go="tool-notice">회의 공고 기한 계산하기</button></p>':''}<p class="note">조문에 비추어 본 참고 결과입니다. 애매하면 교육청 학교운영위원회 담당에 확인하세요.</p></div>`;
+  if(!first)$('#ares').scrollIntoView({behavior:'smooth',block:'nearest'});
+ };
+ app.querySelectorAll('.nq input').forEach(i=>i.onchange=()=>draw());
+ $('#aclr').onclick=()=>{store.sset('hw-ask','{}');tNeedAsk();window.scrollTo(0,0)};
+ draw(true);
+}
+
 /* ─── 검색 ─── */
 const SYN={
  '학운위':['학교운영위원회'],'선관위':['선출관리위원회'],'졸업':['졸업','자격상실','자격 상실'],'그만':['사직','사퇴'],'사퇴':['사퇴','사직'],'사직':['사직','사퇴'],
@@ -1469,53 +1814,95 @@ const SYN={
  '날짜':['날짜','일정','일자'],'변경':['변경','변동'],'임기':['임기','연임'],'연임':['연임','임기','중임'],'회의록':['회의록'],'위원장':['위원장'],
  '범죄':['범죄','결격'],'결격':['결격','범죄경력'],'기간제':['기간제'],'교감':['교감'],'수학여행':['수학여행'],'급식':['급식'],'예산':['예산'],'결산':['결산'],
  '학부모회':['학부모회'],'학생':['학생'],'수당':['수당','무보수','여비','실비'],'여비':['여비','실비','교통비'],'보궐':['보궐','결원'],'결원':['결원','보궐'],
- '무투표':['무투표'],'외국인':['외국인','외국'],'조부모':['조부모'],'계부모':['계부모'],'서면':['서면'],'가부':['가부','동수'],'동수':['동수','가부']
+ '운영위':['학교운영위원회','학운위'],'기부':['기부','발전기금'],'기탁':['발전기금','기부'],'후원':['발전기금','후원'],'찬조':['발전기금','찬조'],'휴대폰':['휴대전화'],'핸드폰':['휴대전화'],'스마트폰':['휴대전화','스마트기기'],'대관':['시설개방','체육시설'],'시설개방':['체육시설'],'소풍':['현장체험학습'],'앱':['소프트웨어'],'학폭':['학교폭력'],'구매':['구입','구매'],
+ '무투표':['무투표'],'외국인':['외국인','외국'],'조부모':['조부모'],'계부모':['계부모'],'서면':['서면'],'가부':['가부','동수','찬반이 같으면','찬성과 반대가 같으면'],'동수':['동수','가부','찬반이 같으면','찬성과 반대가 같으면']
 };
-function norm(s){return String(s).replace(/\s+/g,'').toLowerCase()}
-function expand(q){return q.split(/\s+/).filter(Boolean).map(t=>{const base=[t];for(const k in SYN){if(norm(t).includes(norm(k)))base.push(...SYN[k])}return [...new Set(base)].map(norm)})}
-function matchAll(text,terms){const n=norm(text);return terms.every(alts=>alts.some(a=>n.includes(a)))}
-function score(title,body,terms){const nt=norm(title),nb=norm(body);let s=0;terms.forEach(alts=>{alts.forEach((a,i)=>{const w=i===0?3:1;if(nt.includes(a))s+=6*w;if(nb.includes(a))s+=w})});return s}
+function norm(s){return String(s).replace(/[\s·ㆍ]+/g,'').toLowerCase()}
+/* 문장으로 물어도 찾도록 조사·어미를 떼고 핵심 낱말만 남긴다 */
+const ENDS=/(?:하지않아도|지않아도|않아도|않나요|이루어지는데|하는데|인데|인가요|한가요|는가요|나요|까요|가요|습니까|입니까|하려면|려면|해야|돼야|되야|아야|어야|여야|해도|돼도|되도|아도|어도|하는지|되는지|는지|인지|은지|할지|될지|하면|되면|이면|으면|면|하기|되기|하고|되고|해서|돼서|할때|하는|되는|하게|주세요|합니다|됩니다|입니다|이요|요)$/;
+const JOSA=/(?:에서는|에게는|으로는|이라도|에서도|에는|에도|에서|에게|까지는|까지|부터|으로|이나|라도|처럼|마다|보다|하고|이랑|은|는|이|가|을|를|의|에|도|로|과|와|만|나)$/;
+const STOP=new Set('등 및 외 때 시 안 꼭 왜 더 좀 수 것 거 그 이 저 할 될 한 된 하 해 되 받 있 없 않 이거 이것 이건 그거 무엇 뭐 뭘 무슨 어떤 어떻게 언제 누가 누구 어디 어디서 얼마 얼마나 반드시 혹시 정말 그냥 우리 경우 시간 정도 관련 대한 대해 여부 필요 필요한 필요없 가능 가능한 괜찮 궁금 알려 이루어지 이루어 진행 받지 받아 받는 받을 하지 되지 해당 대상 질문'.split(' '));
+const PARTS=['학교운영위원회','운영위원회','운영위','학운위','스포츠클럽','방과후학교','방과후','방학','동아리','체험학습','수학여행','발전기금','휴대폰','휴대전화','생활규정','위탁강사','강사','교과서','급식','심의','의결','회의록','회의','선출','선거','채용','구입','설치','개방','공고','예산','결산'];
+function parse(q){
+ const out=[],seen=new Set();
+ const add=(t,alts)=>{const k=norm(t);if(!k||STOP.has(k)||seen.has(k))return;seen.add(k);
+  const base=[k,...(alts||[]).map(norm)];for(const s in SYN){if(k.includes(norm(s)))base.push(...SYN[s].map(norm))}out.push([...new Set(base)].filter(Boolean))};
+ String(q).replace(/[?!.,~'"“”‘’()[\]/:;]/g,' ').split(/\s+/).filter(Boolean).forEach(w=>{
+  if(STOP.has(w))return;
+  let t=w;const e=t.replace(ENDS,'');
+  if(e!==t){t=e.replace(/(?:하|되|해|받|시키)$/,m=>e.length>2?'':m);if(t.length<2)return}
+  const j=t.replace(JOSA,'');const known=hasWord(t);
+  if(j!==t&&j.length>=2&&(!known||hasWord(j)&&/[은는을를]$/.test(t)))t=j;
+  if(STOP.has(t))return;
+  if(!hasWord(t)){const n=norm(t);let rest=n;const ps=[];PARTS.forEach(p=>{if(rest.includes(p)){ps.push(p);rest=rest.replace(p,' ')}});
+   if(ps.length&&!(ps.length===1&&ps[0]===n)){ps.forEach(p=>add(p));rest.split(' ').forEach(r=>{if(r.length>=2&&hasWord(r))add(r)});return}}
+  add(t);
+ });
+ return out;
+}
+const raw=s=>String(s).replace(/\s+/g,' ').toLowerCase();
+function entry(o){const t=o.title+' '+(o.kw||''),b=o.body||'';o.nt=norm(t);o.nb=norm(b);o.rt=raw(t);o.rb=raw(b);return o}
+/* 두 글자 이하 낱말은 띄어쓰기를 살려 비교한다(‘활동 수련’이 ‘동수’로 잡히지 않게) */
+const inT=(o,a)=>(a.length<3?o.rt:o.nt).includes(a),inB=(o,a)=>(a.length<3?o.rb:o.nb).includes(a);
+function needEntry(x){return entry({type:'need',title:x.n,kw:x.kw+' '+x.q,body:x.a+' '+x.why+' '+x.law+' 심의 안건',label:'심의 대상 판별기 · '+NEEDC[x.c],need:x,go:['tool-need',x.k]})}
+let INDEX=null,CORPUS='',RAWC='';
+function hasWord(w){if(!INDEX)buildIndex();const n=norm(w);return (n.length<3?RAWC:CORPUS).includes(n)}
+/* 모든 낱말이 들어 있는 글을 먼저 찾고, 없으면 드문 낱말이 많이 맞는 순서로 보여 준다 */
+function find(list,q){
+ const terms=parse(q);if(!terms.length)return {terms,list:[],near:false};
+ const hit=(o,alts)=>{let b=0;alts.forEach((a,i)=>{const w=i===0?1:.7;if(inT(o,a))b=Math.max(b,3*w);else if(inB(o,a))b=Math.max(b,w)});return b};
+ const idf=terms.map(t=>{const d=INDEX.filter(o=>hit(o,t)).length;return d?Math.log(1+INDEX.length/d):0});
+ const tot=idf.reduce((a,b)=>a+b,0)||1;
+ const r=list.map(o=>{let s=0,c=0,all=true;terms.forEach((t,i)=>{const h=hit(o,t);if(h){s+=h*idf[i];c+=idf[i]}else all=false});return {o,s,c:c/tot,all}}).filter(x=>x.s>0);
+ const by=(a,b)=>b.s-a.s;const ex=r.filter(x=>x.all).sort(by);
+ if(ex.length)return {terms,list:ex.map(x=>x.o),near:false};
+ const top=r.sort(by)[0];if(!top)return {terms,list:[],near:false};
+ return {terms,list:r.filter(x=>x.c>=.3&&x.s>=top.s*.35).slice(0,24).map(x=>x.o),near:true};
+}
 function highlight(s,terms){
  let h=esc(s);const words=[...new Set(terms.flat())].filter(w=>w.length>=1).sort((a,b)=>b.length-a.length);
  words.forEach(w=>{const pat=w.split('').map(ch=>ch.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*');try{h=h.replace(new RegExp('('+pat+')(?![^<]*>)','gi'),'<mark>$1</mark>')}catch(e){}});
  return h;
 }
-let INDEX=null;
 function buildIndex(){
  const strip=h=>h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
  INDEX=[];
- QA.forEach(o=>INDEX.push({type:'qa',title:o.q,body:o.a.join(' '),label:'묻고 답하기 · '+qaLabel(o),go:['qa','#'+o.id,{g:'all',s:'',q:'',open:o.id}]}));
+ NEED.forEach(x=>INDEX.push(needEntry(x)));
+ QA.filter(o=>!o.need).forEach(o=>INDEX.push({type:'qa',title:o.q,body:o.a.join(' '),label:'묻고 답하기 · '+qaLabel(o),go:['qa','#'+o.id,{g:'all',s:'',q:'',open:o.id}]}));
  SECTIONS.forEach(s=>INDEX.push({type:'guide',title:s.title,body:strip(secHtml(s)),label:GUIDE_HEAD[s.page][0],go:[s.page,s.id]}));
  GLOSSARY.forEach(([a,b])=>INDEX.push({type:'term',title:a,body:b,label:'용어',go:['intro','glossary']}));
  LAWS.forEach((g,gi)=>g.arts.forEach(a=>INDEX.push({type:'law',title:`${a.no}(${a.title})`,body:a.body.join(' '),label:g.name,go:['law',['law','dec','ord'][gi]]})));
  MORDER.forEach(m=>MONTHS[m].items.forEach(it=>INDEX.push({type:'month',title:it.t,body:(it.d||'')+' '+(it.law||''),label:'이 시기 점검 · '+m+'월',go:['month',String(m)]})));
  CHG.forEach(c=>INDEX.push({type:'tool',title:c.t,body:c.type[1]+' '+c.why+' '+c.todo.join(' '),label:'변경 처리 판별기',go:['tool-change',c.k]}));
  REAL.forEach(r=>r.items.forEach(x=>INDEX.push({type:'real',title:x,body:'',label:'실제 학교 안건 · '+fmtReal(r),go:['month',String(+r.d.slice(5,7))]})));
+ INDEX.forEach(o=>{if(!o.nt)entry(o)});
+ CORPUS=INDEX.map(o=>o.nt+'|'+o.nb).join('|');RAWC=INDEX.map(o=>o.rt+'|'+o.rb).join('|');
 }
-const TYPEN={qa:'묻고 답하기',guide:'안내',law:'법령·조례',month:'이 시기 점검',tool:'도구',term:'용어',real:'실제 학교 안건'};
+const TYPEN={need:'심의 대상인가요?',qa:'묻고 답하기',guide:'안내',law:'법령·조례',month:'이 시기 점검',tool:'도구',term:'용어',real:'실제 학교 안건'};
 function pSearch(){
  if(!INDEX)buildIndex();
  const q=typeof cur.arg==='string'?cur.arg:'';
- app.innerHTML=`<h1>검색</h1><form class="sbox" id="sf" style="border:1px solid var(--line)"><input type="search" id="sq" value="${esc(q)}" placeholder="예: 졸업한 학부모위원, 7일 전, 가부 동수" aria-label="검색어" enterkeyhint="search"><button>검색</button></form>
- <p class="small muted" style="margin:8px 2px">묻고 답하기 ${QA.length}문항, 안내, 법령·조례 조문, 월별 안건, 용어를 함께 찾습니다. 띄어쓰기는 무시하고, 비슷한 말(예: 선관위→선출관리위원회)도 찾아 줍니다.</p>
+ app.innerHTML=`<h1>검색</h1><form class="sbox" id="sf" style="border:1px solid var(--line)"><input type="search" id="sq" value="${esc(q)}" placeholder="예: 자율동아리도 심의 받아야 하나요?" aria-label="검색어" enterkeyhint="search"><button>검색</button></form>
+ <p class="small muted" style="margin:8px 2px">낱말로 찾아도 되고, 궁금한 것을 문장 그대로 적어도 됩니다.</p>
  <div id="sr" class="sres"></div>`;
  const draw=()=>{
-  const v=$('#sq').value.trim();
-  if(!v){$('#sr').innerHTML=`<div class="fchips">${['졸업 학부모위원','지역위원 추천','회의록 공개','위원장 선출','결격사유','임기 연임','전자투표','소위원회','서면심의','과반수','수당','학생 대표'].map(x=>`<button data-go="search" data-arg="${x}">${x}</button>`).join('')}</div>`;return}
-  const terms=expand(v);
-  const res=INDEX.filter(it=>matchAll(it.title+' '+it.body,terms)).map(it=>({it,s:score(it.title,it.body,terms)})).sort((a,b)=>b.s-a.s);
-  if(!res.length){$('#sr').innerHTML='<div class="empty">검색 결과가 없습니다. 낱말을 줄이거나 다른 표현으로 찾아 보세요.</div>';return}
-  const groups={};res.forEach(r=>{(groups[r.it.type]=groups[r.it.type]||[]).push(r.it)});
-  const order=['guide','qa','tool','month','law','term','real'];
+  if(!$('#sq'))return;const v=$('#sq').value.trim();
+  if(!v){$('#sr').innerHTML=`<div class="fchips">${['스포츠클럽 심의','기부금 받을 때','졸업 학부모위원','지역위원 추천','회의록 공개','위원장 선출','결격사유','임기 연임','전자투표','소위원회','서면심의','과반수','수당','학생 대표'].map(x=>`<button data-go="search" data-arg="${x}">${x}</button>`).join('')}</div>`;return}
+  const R=find(INDEX,v),terms=R.terms,res=R.list;
+  const ask='<div class="nask small"><span>심의를 받아야 하는지 궁금하다면</span> <button class="btn small ghost" data-go="tool-need" data-arg="ask">질문 5개로 판별하기</button></div>';
+  if(cur.arg!==v){cur.arg=v;H.rep({hw:1,page:'search',arg:v});store.sset('hw-cur',JSON.stringify(cur));}
+  if(!res.length){$('#sr').innerHTML='<div class="empty">검색 결과가 없습니다. 활동 이름이나 낱말만 적어 보세요.</div>'+ask;return}
+  const groups={};res.forEach(r=>{(groups[r.type]=groups[r.type]||[]).push(r)});
+  const order=['need','guide','qa','tool','month','law','term','real'];
   const snip=(body)=>{const n=body;const idx=(()=>{for(const alts of terms)for(const a of alts){const re=new RegExp(a.split('').map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*'),'i');const m=n.match(re);if(m)return m.index}return 0})();const st=Math.max(0,idx-40);return (st>0?'…':'')+n.slice(st,st+150)};
-  let h=`<div class="small muted">${res.length}건</div>`;
-  order.forEach(t=>{if(!groups[t])return;const list=groups[t];const lim=t==='real'?8:30;
-   h+=`<div class="sgroup">${TYPEN[t]} ${list.length}</div>`+list.slice(0,lim).map((it,i)=>`<div class="sitem" data-k="${t}-${i}"><div class="small muted">${esc(it.label)}</div><div class="st">${highlight(it.title,terms)}</div>${it.body?`<div class="ss">${highlight(snip(it.body),terms)}</div>`:''}</div>`).join('')+(list.length>lim?`<div class="small muted">… 외 ${list.length-lim}건</div>`:'');
+  let h=`<div class="small muted">${R.near?'낱말이 모두 들어 있는 글은 없어, 가까운 내용부터 보여 드립니다.':res.length+'건'}</div>`;
+  order.forEach(t=>{if(!groups[t])return;const list=groups[t];const lim=R.near?(t==='need'?4:5):t==='real'?8:30;
+   h+=`<div class="sgroup">${TYPEN[t]} ${list.length}</div>`+list.slice(0,lim).map((it,i)=>`<div class="sitem" data-k="${t}-${i}"><div class="small muted">${esc(it.label)}</div><div class="st">${highlight(it.title,terms)}${it.need?' '+needBadge(it.need):''}</div>${it.need?`<div class="ss">${highlight(it.need.a,terms)}</div>`:it.body?`<div class="ss">${highlight(snip(it.body),terms)}</div>`:''}</div>`).join('')+(list.length>lim?`<div class="small muted">… 외 ${list.length-lim}건</div>`:'');
   });
+  if(groups.need||v.includes('심의'))h+=ask;
   $('#sr').innerHTML=h;
   $('#sr').querySelectorAll('.sitem').forEach(el=>el.onclick=()=>{const [t,i]=el.dataset.k.split('-');const it=groups[t][+i];
    if(it.type==='qa'){go('qa',it.go[2])}else go(it.go[0],it.go[1]);});
-  if(cur.arg!==v){cur.arg=v;H.rep({hw:1,page:'search',arg:v});store.sset('hw-cur',JSON.stringify(cur));}
  };
  $('#sf').onsubmit=e=>{e.preventDefault();$('#sq').blur();draw()};
  let tm;$('#sq').oninput=()=>{clearTimeout(tm);tm=setTimeout(draw,220)};
