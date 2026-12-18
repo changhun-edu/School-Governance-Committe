@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>학교운영위원회 한눈에</title>
-<meta name="description" content="학교운영위원회 구성·선출·회의 운영과 이 시기에 점검할 안건, 심의 대상 판별기, 묻고 답하기 244문항 검색">
+<meta name="description" content="학교운영위원회 구성·선출·회의 운영과 이 시기에 점검할 안건, 심의 대상 판별기, 묻고 답하기 247문항 검색">
 <meta name="theme-color" content="#16294A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='4' fill='%23fff' stroke='%2316294A' stroke-width='4'/%3E%3Cpath d='M16 20h32M16 30h32M16 40h18' stroke='%2316294A' stroke-width='4'/%3E%3Ccircle cx='45' cy='44' r='11' fill='none' stroke='%23C0392B' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -415,6 +415,42 @@ footer .credit{margin-top:20px;padding-top:14px;border-top:1px solid var(--rule)
 .nres{margin-top:14px}.nres .big{font-size:21px;line-height:1.5;margin:4px 0 8px}
 .nreal{list-style:none;padding:0}.nreal li{padding:7px 0;border-top:1px solid var(--rule2);margin:0;font-size:14.5px}.nreal li span{display:block;font-size:13px;color:var(--pine)}
 .nq{border:0;padding:0;margin:0 0 20px;min-width:0}.nq legend{font-weight:600;padding:0;margin-bottom:6px}.nq p{margin:-2px 0 6px}.nq .seg label{min-width:100px}
+.vbadge{display:inline-flex;align-items:center;gap:5px;flex:none;border-radius:999px;padding:2px 10px 2px 3px;font-size:13px;font-weight:700;white-space:nowrap;line-height:1.4;vertical-align:middle}
+.vbadge i{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#fff;line-height:1}
+.vbadge.c{background:var(--seal-soft);color:var(--seal)}.vbadge.c i{background:var(--seal)}
+.vbadge.a{background:var(--pine-soft);color:var(--pine)}.vbadge.a i{background:var(--pine)}
+.vbadge.d{background:var(--amber-soft);color:var(--amber)}.vbadge.d i{background:var(--amber)}
+.verdict{display:flex;gap:16px;align-items:center;padding:18px 20px;border-left:6px solid;margin:16px 0 0}
+.verdict.c{background:var(--seal-soft);border-color:var(--seal)}.verdict.a{background:var(--pine-soft);border-color:var(--pine)}.verdict.d{background:var(--amber-soft);border-color:var(--amber)}
+.verdict .vi{width:50px;height:50px;border-radius:50%;color:#fff;font-size:25px;font-weight:700;display:grid;place-items:center;flex:none;line-height:1}
+.verdict.c .vi{background:var(--seal)}.verdict.a .vi{background:var(--pine)}.verdict.d .vi{background:var(--amber)}
+.verdict .vt{min-width:0;flex:1}
+.verdict .vm{font-family:var(--serif);font-size:27px;font-weight:700;line-height:1.25}
+.verdict.c .vm{color:var(--seal)}.verdict.a .vm{color:var(--pine)}.verdict.d .vm{color:var(--amber)}
+.verdict .vs{font-size:16px;color:var(--ink);margin-top:5px;line-height:1.6}
+.verdict .vc{align-self:flex-start;flex:none;font-size:12.5px;text-align:right;color:var(--ink2);line-height:1.4}
+.verdict .vc span{display:block;letter-spacing:3px;font-size:13px;color:var(--ink)}
+.vsum{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);border-top:0;background:var(--sheet)}
+.vsum>div{padding:12px 16px;border-left:1px solid var(--rule2)}.vsum>div:first-child{border-left:0}
+.vsum>div>span{display:block;font-size:12.5px;color:var(--ink2);margin-bottom:3px}
+.vsum b{display:block;font-size:15.5px;line-height:1.5;font-weight:700}
+.vsum small{display:block;font-size:12px;font-weight:400;color:var(--ink2);margin-top:2px}
+.tg{display:inline-block;font-size:11.5px;font-weight:700;border-radius:3px;padding:0 5px;margin-left:3px;background:var(--rule2);color:var(--ink2);vertical-align:1px}.tg.c{background:var(--seal);color:#fff}
+.vlist{padding-left:1.4em}.vlist li{margin:3px 0}
+.nres2{margin-top:6px}.nres2 p{margin:0 0 8px}
+.vlaw b{display:inline-block;margin-right:10px}
+.vfil{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 6px}
+.vfil button{border:1px solid var(--rule);background:var(--sheet);border-radius:999px;padding:5px 13px;font-size:14px;cursor:pointer;color:var(--ink)}
+.vfil button small{color:var(--ink2);margin-left:2px}
+.vfil button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.vfil button[aria-pressed=true] small{color:#C9D3E0}
+.nlist .vrow{border-left:4px solid transparent;padding-left:12px}
+.vrow.c,.sitem.vk.c{border-left-color:var(--seal)!important}.vrow.a,.sitem.vk.a{border-left-color:var(--pine)!important}.vrow.d,.sitem.vk.d{border-left-color:var(--amber)!important}
+.sitem.vk{border-left:4px solid;padding-left:12px}
+#sr[data-f=c] .sitem.vk:not(.c),#sr[data-f=a] .sitem.vk:not(.a),#sr[data-f=d] .sitem.vk:not(.d){display:none}
+.sbest{background:var(--sheet);border:1px solid var(--rule);border-top:3px solid var(--ink);padding:16px 18px 18px;margin:6px 0 18px}
+.sbest h2{font-size:20px;margin:2px 0 0}.sbest .verdict{margin-top:10px}
+@media(max-width:560px){.verdict{flex-wrap:wrap;padding:16px;gap:12px}.verdict .vi{width:42px;height:42px;font-size:21px}.verdict .vm{font-size:23px}.verdict .vt{flex:1 1 calc(100% - 60px)}.verdict .vc{flex-basis:100%;text-align:left;padding-left:54px}.verdict .vc span{display:inline;margin-right:6px}
+.vsum{grid-template-columns:1fr}.vsum>div{border-left:0;border-top:1px solid var(--rule2)}.vsum>div:first-child{border-top:0}}
 .totop{position:fixed;right:16px;bottom:18px;width:44px;height:44px;border-radius:6px;border:1px solid var(--rule);background:var(--sheet);display:none;place-items:center;cursor:pointer;z-index:15}
 .totop.show{display:grid}
 
@@ -547,6 +583,8 @@ footer .credit{margin-top:20px;padding-top:14px;border-top:1px solid var(--rule)
    <li>『2024년 학교체육 활성화 기본계획』, 교육부</li>
    <li>「학습지원 소프트웨어 선정 기준 안내」, 교육부, 2025.12.</li>
    <li>「학교폭력예방 및 대책에 관한 법률 시행령」</li>
+   <li>「2026학년도 학교급식 기본계획」, 광주광역시교육청 재정과</li>
+   <li>「학교급식법 시행령」</li>
    <li>한 초등학교의 2021~2026 실제 안건(학교명 삭제)</li>
   </ul></div>
   <div><h2>글꼴</h2><ul><li>고운바탕(Gowun Batang) © 2021 The Gowun Batang Project Authors(류양희)</li><li>프리텐다드(Pretendard) © 2021 길형진(Kil Hyung-jin)</li><li>모두 <a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a></li></ul></div>
@@ -1014,9 +1052,9 @@ const NEEDC=['방과후·방학','교육과정·행사','학부모 부담·물�
 const NEED=[
 {k:'sports-after',c:0,n:'방과후·방학 학교스포츠클럽',kw:'스포츠클럽 정규수업 외 정규교육과정 외 체육 클럽 축구 농구 배드민턴 방과후학교스포츠클럽 리그',v:'plan',b:'read',law:'법 제32조①6호',pv:1,sv:1,
  q:'방과후나 방학에 하는 학교스포츠클럽도 심의를 받아야 하나요?',
- a:'네, 받는 것이 맞습니다. 정규수업이 끝난 뒤나 방학에 하는 교육활동은 심의 사항입니다.',
+ a:'네. 다만 따로 안건을 만들기보다 학교교육과정 운영계획에 넣어 함께 심의받는 것이 일반적입니다.',
  why:'법은 ‘정규학습시간 종료 후 또는 방학기간 중의 교육활동’을 심의 사항으로 정합니다. 스포츠클럽이라는 이름이 조문에 따로 나오지는 않지만 활동 시간으로 보면 여기에 들어갑니다.',
- todo:['클럽마다 따로 올리지 말고 스포츠클럽 연간 운영계획이나 학교교육과정 운영계획에 넣어 한 번에 심의받기','계획에 종목, 대상, 시간, 지도자, 안전 대책, 비용을 적기','학교체육소위원회가 있으면 먼저 협의하기']},
+ todo:['스포츠클럽 운영 계획을 학교교육과정 운영계획에 넣어 2월 회의에서 함께 심의받기','교육과정 계획에 종목, 대상, 운영 시간(방과후·방학 포함), 지도자, 안전 대책, 비용을 적기','학년 중에 새 클럽을 만들거나 학부모가 돈을 내게 되면 그때 따로 심의받기','학교체육소위원회가 있으면 먼저 협의하기'],re:/학교교육과정/},
 {k:'after',c:0,n:'방과후학교·늘봄 프로그램',kw:'방과후 늘봄학교 돌봄 선택형 프로그램 위탁강사 교재 재료비 초등돌봄교실',v:'need',b:'law',law:'법 제32조①6호',pv:1,sv:1,
  q:'방과후학교와 늘봄 프로그램은 심의를 받아야 하나요?',
  a:'네. 운영하기 전에 연간 운영계획을 심의받아야 합니다.',
@@ -1026,7 +1064,7 @@ const NEED=[
  q:'아침이나 점심시간에 하는 스포츠클럽도 심의를 받아야 하나요?',
  a:'조문에 딱 들어맞지 않아 학교마다 판단이 다를 수 있습니다. 운영계획에 함께 넣어 두면 안전합니다.',
  why:'6호는 ‘정규학습시간 종료 후 또는 방학기간 중’이라고 적고 있어 아침·점심시간은 문구에 바로 들어가지 않습니다. 다만 학교 전체 계획으로 운영한다면 3호(교육과정의 운영방법)로 볼 수 있습니다.',
- todo:['방과후 스포츠클럽과 함께 운영한다면 같은 계획에 넣어 심의받기','학부모가 내는 돈이 있으면 반드시 심의받기']},
+ todo:['학교교육과정 운영계획에 스포츠클럽 운영 시간으로 함께 적어 두기','학부모가 내는 돈이 있으면 반드시 심의받기']},
 {k:'club',c:0,n:'자율동아리(방과후)',kw:'동아리 학생 동아리 자율동아리 방과후 동아리',v:'plan',b:'read',law:'법 제32조①6호',pv:1,sv:1,
  q:'방과후에 하는 자율동아리도 심의를 받아야 하나요?',
  a:'동아리마다 안건을 만들 필요는 없지만, 자율동아리 운영계획은 학교교육과정 계획에 넣어 함께 심의받는 것이 좋습니다.',
@@ -1134,15 +1172,31 @@ const NEED=[
  a:'만들지 말지, 사양, 가격 상한선을 심의합니다. 업체 선정과 계약은 학교장 권한입니다.',
  why:'학부모 경비 부담 사항입니다. 심의 범위는 경기 학교운영위원회 업무편람(2026)을 참고했습니다.',
  todo:['4월 회의에 제작 계획 올리기','최종 부수만 바뀌면 서면보고하기(2026 간소화 안내)'],re:/졸업앨범/},
-{k:'meal',c:2,n:'학교급식',kw:'급식 급식비 우유급식 식단 식재료',v:'need',b:'law',law:'법 제32조①10호',pv:1,sv:1,
+{k:'meal',c:2,src:'광주광역시교육청, 「2026학년도 학교급식 기본계획」',n:'학교급식',kw:'급식 급식비 급식운영계획 급식소위원회 식단 영양기준 급식 횟수 급식 시간 직영 위탁',v:'need',b:'law',law:'법 제32조①10호, 학교급식법 시행령 제2조②',pv:1,sv:1,
  q:'학교급식은 심의를 받아야 하나요?',
- a:'네. 급식 운영계획과 급식비는 심의 사항입니다.',
- why:'국·공립학교는 급식소위원회를 꼭 두고 미리 살펴봅니다.',
- todo:['2월 회의에 급식 운영계획 올리기','방학 중 급식을 하면 따로 심의받기'],re:/급식/},
+ a:'네. 급식 운영계획과 급식비를 비롯해 학교급식법 시행령이 정한 9가지 사항을 심의합니다.',
+ why:'급식은 점심만 따로 떼어 심의하는 것이 아니라 운영방식, 식재료 기준, 업체 선정 기준, 우유급식까지 심의 대상입니다. 국·공립학교는 급식소위원회를 꼭 두고 미리 살펴보며, 사립학교는 자문을 받습니다.',
+ list:['급식 운영방식, 급식 대상, 급식 횟수, 급식 시간, 구체적인 영양기준','학교급식 운영계획과 예산·결산','식재료의 원산지, 품질등급, 그 밖의 품질기준과 완제품 사용 승인','식재료 등의 조달방법과 업체 선정 기준','보호자가 부담하는 경비와 급식비 결정','급식비 지원대상자 선정','급식활동에 대한 보호자의 참여와 지원','학교 우유급식 실시','그 밖에 학교장이 급식 운영에 중요하다고 인정하는 사항'],
+ todo:['급식소위원회에서 먼저 살펴보기','2월 회의에 급식 운영계획을 올리면서 위 9가지가 계획에 들어 있는지 확인하기','심의 전에 학부모 의견 듣기','조식·석식이나 방학 중 급식을 하면 따로 심의받기'],re:/급식/},
+{k:'meal-extra',c:2,src:'광주광역시교육청, 「2026학년도 학교급식 기본계획」',n:'조식·석식 급식',kw:'조식 석식 아침급식 저녁급식 아침밥 저녁밥 방학 중 급식 늘봄 급식 돌봄 급식',v:'need',b:'law',law:'학교급식법 시행령 제2조①',pv:1,sv:1,
+ q:'아침이나 저녁 급식을 하려면 심의를 받아야 하나요?',
+ a:'네. 학교장이 학교운영위원회 심의를 거쳐 영양기준과 경비 부담을 따로 정해야 합니다.',
+ why:'학교급식은 수업일 점심시간에 제공하는 것이 원칙입니다. 학교 여건에 따라 조식·석식을 할 때는 이 원칙의 예외이므로 심의를 거쳐 기준을 정합니다.',
+ todo:['조식·석식의 영양기준과 보호자 부담 경비를 정해 안건으로 올리기','심의 전에 학부모 의견 듣기','방학 중이나 늘봄 급식도 수업일 점심이 아니므로 함께 확인하기'],re:/방학 중.*급식|급식 실시계획/},
+{k:'milk',c:2,src:'광주광역시교육청, 「2026학년도 학교급식 기본계획」',n:'우유급식',kw:'우유 우유급식 무상우유 흰우유 수요조사',v:'need',b:'law',law:'학교급식법 시행령 제2조②8호',pv:1,
+ q:'우유급식도 심의를 받아야 하나요?',
+ a:'네. 우유급식을 할지와 그 방법을 해마다 심의합니다. 사립학교는 자문을 받습니다.',
+ why:'학교급식법 시행령이 정한 급식 심의 사항 가운데 하나입니다. 수요조사 방법은 교육청 지침을 따릅니다.',
+ todo:['학생·학부모 수요조사하기(기존 실시 학교는 전년도 현황으로 대신할 수 있는지 교육청 지침 확인)','급식 운영계획에 함께 넣어 심의받기']},
+{k:'meal-supply',c:2,src:'광주광역시교육청, 「2026학년도 학교급식 기본계획」',n:'급식 식재료 기준·업체 선정 기준',kw:'식재료 원산지 품질등급 친환경 완제품 조달 납품업체 업체선정 급식업체 공동구매',v:'need',b:'law',law:'학교급식법 시행령 제2조②3호·4호',
+ q:'급식 식재료 업체를 고를 때도 심의를 받아야 하나요?',
+ a:'업체 선정 ‘기준’과 조달방법은 심의 대상입니다. 정한 기준에 따라 업체를 고르고 계약하는 일은 학교장이 합니다.',
+ why:'식재료의 원산지, 품질등급, 완제품 사용 승인과 조달방법, 업체 선정 기준이 급식 심의 사항입니다. 일반 물품과 달리 급식은 기준까지 심의합니다.',
+ todo:['급식 운영계획에 식재료 품질기준과 조달방법을 적기','업체 선정 기준을 정해 심의받기','위원과 이해관계가 있는 업체는 해당 위원이 심의에서 빠지기']},
 {k:'buy',c:2,n:'물품 구입처·업체 선정과 계약',kw:'물품 구매 구입 업체 계약 수의계약 입찰 견적 비품',v:'no',b:'guide',law:'',
  q:'물품을 어디서 살지도 심의를 받아야 하나요?',
  a:'아닙니다. 구입처를 정하고 계약하는 일은 학교장 권한입니다.',
- why:'경기 학교운영위원회 업무편람(2026)의 안내입니다. 학교운영위원회는 예산안을 심의할 때 사업 내용을 살펴봅니다.',
+ why:'경기 학교운영위원회 업무편람(2026)의 안내입니다. 학교운영위원회는 예산안을 심의할 때 사업 내용을 살펴봅니다. 다만 급식 식재료는 조달방법과 업체 선정 기준을 심의합니다.',
  todo:['예산안에 들어 있는 사업인지 확인하기','위원이 관련된 업체와 거래하지 않도록 살피기']},
 {k:'works',c:2,n:'학교 시설 공사',kw:'공사 리모델링 보수 화장실 도색 환경개선',v:'no',b:'guide',law:'',
  q:'학교 시설 공사도 심의를 받아야 하나요?',
@@ -1244,7 +1298,7 @@ const NEED=[
  todo:['시행하기 전에 학교운영위원회에 서면보고하기','학생과 학부모에게 바뀐 날짜 알리기'],re:/날짜 변경/}
 ];
 /* 묻고 답하기에 '심의 대상' 분류로 함께 보여 준다(자료는 위 NEED 하나만 고치면 됨) */
-NEED.forEach((x,i)=>QA.push({id:QA.length,g:'심의 대상',s:NEEDC[x.c],n:i+1,q:x.q,a:[x.a+'\n'+x.why+(x.law?'\n근거: '+x.law:'')],need:x.k}));
+NEED.forEach((x,i)=>QA.push({id:QA.length,g:'심의 대상',s:NEEDC[x.c],n:i+1,q:x.q,a:[x.a+'\n'+x.why+(x.law?'\n근거: '+x.law:'')+(x.src?'\n출처: '+x.src:'')],need:x.k}));
 
 </script>
 <script>
@@ -1729,7 +1783,19 @@ function tChange(){
 }
 
 /* ─── 도구4: 심의 대상 판별 ─── */
-const needBadge=x=>`<span class="rtype ${NEEDV[x.v][0]}">${x.lb||NEEDV[x.v][1]}</span>`;
+/* ─── 판정 표시: 심의 필요 / 필요 없음 / 확인 필요 세 가지로 보여 준다 ─── */
+const VD={need:['c','✔','심의 필요','따로 안건으로 올리기'],plan:['c','✔','심의 필요','연간계획에 묶어서 심의'],no:['a','✕','심의 필요 없음','학교장이 정함'],split:['d','?','확인 필요','지침·학교 규정에 따라 다름']};
+const VOV={'meal-supply':[0,'기준은 심의, 계약은 학교장'],'sports-after':[0,'학교교육과정에 넣어 함께 심의'],donate:['심의·의결 필요','심의에 더해 의결까지'],violence:['학운위 추천 필요','추천받아 학교장이 위촉'],checkup:['선택 사항','심의나 자문을 받을 수 있음'],again:['다시 심의 필요 없음','새 비용이 생기면 심의'],change:['다시 심의 필요 없음','서면보고로 처리'],pta:[0,'학부모회가 스스로 정함'],volunteer:[0,'학부모회와 의논해 정함'],buy:[0,'학교장 권한'],works:[0,'예산안으로만 심의'],personal:[0,'학칙 기준으로 학교장 허가'],sw:[0,'교육부 기준 확인 후 심의'],'cctv-hall':[0,'교육청 지침 확인']};
+function vd(x){const d=VD[x.v],o=VOV[x.k]||[];return {t:d[0],i:d[1],m:o[0]||d[2],s:o[1]||d[3]}}
+const CERT={law:['●●●','법령에 적혀 있음'],guide:['●●○','교육청 자료 기준'],read:['●○○','해석 · 교육청 확인 권장']};
+const WHEN={'sports-after':'2월 회의(학교교육과정과 함께)',after:'12~2월 회의',club:'2월 회의',vacation:'6월·12월 회의',basic:'2월·방학 전 회의',gifted:'2월 회의',youth:'2월·방학 전 회의',team:'2~3월 회의',curri:'2월 회의','sports-in':'2월 회의',trip:'2월·4월 회의',freetrip:'2월 회의',camp:'떠나기 전 회의(보통 4월)',event:'2월 회의',holiday:'2월 회의',autonomy:'12~2월 회의',textbook:'10월 회의',sw:'2월 회의, 추가 선정은 수시',fee:'돈을 걷기 전 회의',album:'4월 회의',meal:'2월 회의(급식소위원회 먼저)',milk:'2월 회의(급식 운영계획과 함께)','meal-supply':'2월 회의(급식 운영계획과 함께)','meal-extra':'시작하기 전 회의',rule:'고칠 때마다',phone:'학칙을 고칠 때',budget:'본예산 2월, 결산 4월',donate:'받은 뒤, 쓰기 전 회의',safety:'2월 회의',invite:'인사 일정에 맞춰',violence:'3~4월 첫 회의',checkup:'4월 회의',facility:'2월 회의','cctv-class':'설치하기 전 회의',lecturer:'채용하기 전 회의',uniform:'구매하기 전 회의'};
+const needBadge=x=>{const d=vd(x);return `<span class="vbadge ${d.t}"><i aria-hidden="true">${d.i}</i>${d.m}</span>`};
+function vBanner(t,i,m,s,b){const c=b&&CERT[b];
+ return `<div class="verdict ${t}"><div class="vi" aria-hidden="true">${i}</div><div class="vt"><div class="vm">${m}</div>${s?`<div class="vs">${esc(s)}</div>`:''}</div>${c?`<div class="vc" title="${NEEDB[b]}"><span>${c[0]}</span>${c[1]}</div>`:''}</div>`}
+function vSum(x){const d=vd(x);
+ const when=WHEN[x.k]||(d.t==='a'?'따로 회의 필요 없음':d.t==='d'?'확인한 뒤 정하기':'시작하기 전 회의');
+ const pre=x.pv?`학부모 의견 듣기 <span class="tg c">필수</span>${x.sv?'<br>학생 의견 <span class="tg">선택</span>':''}<small>시행령 제59조의4</small>`:d.t==='a'?'없음':d.t==='d'?'시·도 지침 확인':'회의 7일 전 자료 보내기';
+ return `<div class="vsum"><div><span>어떻게</span><b>${d.s}</b></div><div><span>보통 언제</span><b>${when}</b></div><div><span>미리 할 일</span><b>${pre}</b></div></div>`}
 function needBox(){
  const pick=[['sports-after','스포츠클럽'],['club','자율동아리'],['guest','외부 강사'],['donate','기부금'],['facility','체육관 개방'],['holiday','재량휴업일'],['sw','수업용 앱·AI']];
  return `<section class="needbox" aria-labelledby="nb-h"><h2 id="nb-h">이거, 심의 받아야 하나요?</h2>
@@ -1741,21 +1807,23 @@ function tNeed(){
  if(cur.arg==='ask') return tNeedAsk();
  const x=NEED.find(o=>o.k===cur.arg);
  if(x) return tNeedOne(x);
- const sv=store.sget('hw-need')||'';
+ const sv=store.sget('hw-need')||'';let vf=store.sget('hw-needf')||'';
+ const F=[['','전체'],['c','✔ 심의 필요'],['a','✕ 필요 없음'],['d','? 확인 필요']];
  app.innerHTML=`<h1>심의 대상 판별기</h1><p class="lead">활동 이름을 찾아 누르면 심의가 필요한지와 근거, 할 일을 볼 수 있습니다.</p>
  <input type="search" id="nf" placeholder="예: 스포츠클럽, 기부, 체육관 대관" value="${esc(sv)}" aria-label="활동 이름 찾기">
- <div class="legend nlg"><span>${needBadge({v:'need'})} 안건으로 올립니다</span><span>${needBadge({v:'plan'})} 심의는 받되 따로 안건을 만들지 않아도 됩니다</span><span>${needBadge({v:'split'})} 지침이나 학교 규정에 따라 다릅니다</span><span>${needBadge({v:'no'})} 학교장이 정합니다</span></div>
+ <div class="vfil" role="group" aria-label="판정으로 거르기">${F.map(([k,t])=>`<button data-f="${k}" aria-pressed="${vf===k}">${t} <small>${NEED.filter(o=>!k||vd(o).t===k).length}</small></button>`).join('')}</div>
  <div id="nl"></div>
  <section class="nask"><h2>목록에 없는 활동인가요?</h2><p>질문 5개에 답하면 조문에 비추어 알려 줍니다.</p><button class="btn small" data-go="tool-need" data-arg="ask">질문으로 판별하기</button></section>`;
  const draw=()=>{
   if(!$('#nf'))return;const q=$('#nf').value.trim();store.sset('hw-need',q);
   const r=q?find(NEED.map(o=>needEntry(o)),q):null;
-  const list=r?r.list.map(e=>e.need):NEED;
-  const row=o=>`<button data-go="tool-need" data-arg="${o.k}"><b>${esc(o.n)}</b>${needBadge(o)}</button>`;
-  $('#nl').innerHTML=!list.length?'<div class="empty">목록에 없는 활동입니다. 아래 질문으로 판별해 보세요.</div>':
+  const list=(r?r.list.map(e=>e.need):NEED).filter(o=>!vf||vd(o).t===vf);
+  const row=o=>`<button class="vrow ${vd(o).t}" data-go="tool-need" data-arg="${o.k}"><b>${esc(o.n)}</b>${needBadge(o)}</button>`;
+  $('#nl').innerHTML=!list.length?'<div class="empty">찾는 활동이 없습니다. 아래 질문으로 판별해 보세요.</div>':
    r?`<div class="nlist">${list.map(row).join('')}</div>`:
-   NEEDC.map((c,i)=>`<h3 class="nh">${c}</h3><div class="nlist">${NEED.filter(o=>o.c===i).map(row).join('')}</div>`).join('');
+   NEEDC.map((c,i)=>{const g=list.filter(o=>o.c===i);return g.length?`<h3 class="nh">${c}</h3><div class="nlist">${g.map(row).join('')}</div>`:''}).join('');
  };
+ app.querySelectorAll('.vfil button').forEach(b=>b.onclick=()=>{vf=b.dataset.f;store.sset('hw-needf',vf);app.querySelectorAll('.vfil button').forEach(e=>e.setAttribute('aria-pressed',e===b));draw()});
  let tm;$('#nf').oninput=()=>{clearTimeout(tm);tm=setTimeout(draw,150)};draw();
 }
 function needReal(x){
@@ -1764,16 +1832,19 @@ function needReal(x){
  return out.length?`<h3 class="nh">실제 학교에서는 이렇게 올렸습니다</h3><ul class="nreal">${out.map(([r,t])=>`<li>${esc(t)}<span>${fmtReal(r)}</span></li>`).join('')}</ul>`:'';
 }
 function tNeedOne(x){
- const same=NEED.filter(o=>o.c===x.c&&o.k!==x.k).slice(0,5);
+ const d=vd(x),same=NEED.filter(o=>o.c===x.c&&o.k!==x.k).slice(0,5);
  app.innerHTML=`<p class="small muted" style="margin:0 0 4px">심의 대상 판별기 · ${NEEDC[x.c]}</p><h1>${esc(x.n)}</h1>
- <div class="result nres">${needBadge(x)}<div class="big">${esc(x.a)}</div><p>${esc(x.why)}</p>
- <dl class="kv">${x.law?`<dt>근거</dt><dd>${esc(x.law)}${/^법 제32조/.test(x.law)?' <button class="lnk" data-go="law" data-arg="law">조문 보기</button>':''}</dd>`:''}
- ${x.pv?'<dt>학부모 의견</dt><dd>심의 전에 미리 들어야 합니다(시행령 제59조의4).</dd>':''}${x.sv?'<dt>학생 의견</dt><dd>필요하면 학생 대표의 의견을 들을 수 있습니다.</dd>':''}</dl>
+ ${vBanner(d.t,d.i,d.m,x.a,x.b)}
+ ${vSum(x)}
+ <div class="nres2"><h3 class="nh">왜 그런가요?</h3><p>${esc(x.why)}</p>
+ ${x.law?`<p class="vlaw"><b>근거</b> ${esc(x.law)}${/^법 제32조/.test(x.law)?' <button class="lnk" data-go="law" data-arg="law">조문 보기</button>':''}</p>`:''}
+ ${x.src?`<p class="vlaw"><b>출처</b> ${esc(x.src)}</p>`:''}
+ ${x.list?`<h3 class="nh">심의할 내용</h3><ol class="vlist">${x.list.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}
  <h3 class="nh">할 일</h3><ul>${x.todo.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
- ${x.tool?`<p><button class="btn small" data-go="tool-${x.tool}">변경 처리 판별기 열기</button></p>`:x.v==='no'?'':`<p><button class="btn small" data-go="tool-notice">회의 공고 기한 계산하기</button></p>`}
+ ${x.tool?`<p><button class="btn small" data-go="tool-${x.tool}">변경 처리 판별기 열기</button></p>`:d.t==='a'?'':`<p><button class="btn small" data-go="tool-notice">회의 공고 기한 계산하기</button></p>`}
  ${needReal(x)}
  <p class="note">${NEEDB[x.b]} 시·도 조례나 지침, 학교 규정이 따로 정하면 그것을 따릅니다.${x.v!=='no'?' 사립학교는 학칙은 자문만 하고, 공모교장과 초빙교사는 다루지 않습니다.':''}</p></div>
- <h3 class="nh">비슷한 활동</h3><div class="nlist">${same.map(o=>`<button data-go="tool-need" data-arg="${o.k}"><b>${esc(o.n)}</b>${needBadge(o)}</button>`).join('')}</div>
+ <h3 class="nh">비슷한 활동</h3><div class="nlist">${same.map(o=>`<button class="vrow ${vd(o).t}" data-go="tool-need" data-arg="${o.k}"><b>${esc(o.n)}</b>${needBadge(o)}</button>`).join('')}</div>
  <p style="margin-top:16px"><button class="btn small ghost" data-go="tool-need">다른 활동 찾기</button></p>`;
 }
 const ASKS=[
@@ -1798,7 +1869,7 @@ function tNeedAsk(){
   else if(v.done==='y'){t='a';b='다시 심의하지 않아도 됨';p='이미 심의한 계획대로 하면 됩니다.';todo=['심의받은 자료에 이 활동이 들어 있는지 다시 확인하기','날짜만 바뀌면 서면보고로 처리하기'];}
   else if(hit.length===1&&hit[0][0]==='after'){t='b';b='연간계획에 넣어 함께 심의';p='정규수업 밖의 교육활동이라 심의를 받아야 합니다. 계획 하나에 묶어 올리면 됩니다.';todo=['심의 전에 학부모 의견 듣기','방과후·방학 활동 계획이나 학교교육과정 계획에 넣기','이미 학기 중이면 시작하기 전에 다음 회의나 임시회에 올리기'];}
   else{t='c';b='심의 필요';p='시작하기 전에 안건으로 올리세요.';todo=[(v.fee==='y'||v.after==='y'||v.rule==='y')?'심의 전에 학부모 의견 듣기':'급식처럼 학부모 의견을 미리 들어야 하는 안건인지 확인하기','회의 7일 전까지 안건 자료 보내기','기부금이면 심의에 그치지 않고 의결까지 받기'].filter((x,i)=>i<2||v.etc==='y');}
-  $('#ares').innerHTML=`<div class="result nres"><span class="rtype ${t}">${b}</span><div class="big">${p}</div>${hit.length?`<h3 class="nh">해당하는 심의 사항</h3><ul>${hit.map(a=>`<li>${a[3]}</li>`).join('')}</ul>`:''}<h3 class="nh">할 일</h3><ul>${todo.map(x=>`<li>${x}</li>`).join('')}</ul>${t==='c'||t==='b'?'<p><button class="btn small" data-go="tool-notice">회의 공고 기한 계산하기</button></p>':''}<p class="note">조문에 비추어 본 참고 결과입니다. 애매하면 교육청 학교운영위원회 담당에 확인하세요.</p></div>`;
+  $('#ares').innerHTML=`<div class="result nres">${vBanner(t==='a'?'a':'c',t==='a'?'✕':'✔',t==='b'?'심의 필요':b,p)}${hit.length?`<h3 class="nh">해당하는 심의 사항</h3><ul>${hit.map(a=>`<li>${a[3]}</li>`).join('')}</ul>`:''}<h3 class="nh">할 일</h3><ul>${todo.map(x=>`<li>${x}</li>`).join('')}</ul>${t==='c'||t==='b'?'<p><button class="btn small" data-go="tool-notice">회의 공고 기한 계산하기</button></p>':''}<p class="note">조문에 비추어 본 참고 결과입니다. 애매하면 교육청 학교운영위원회 담당에 확인하세요.</p></div>`;
   if(!first)$('#ares').scrollIntoView({behavior:'smooth',block:'nearest'});
  };
  app.querySelectorAll('.nq input').forEach(i=>i.onchange=()=>draw());
@@ -1812,7 +1883,7 @@ const SYN={
  '공고':['공고','소집','7일'],'7일':['7일','소집'],'정족수':['정족수','과반수','개의'],'겸직':['겸직','겸임'],'겸임':['겸임','겸직'],
  '온라인':['온라인','전자'],'전자투표':['전자투표','전자적','K-voting'],'추경':['추가경정','추경'],'교과서':['교과용','교과서'],'늘봄':['늘봄','방과후','돌봄'],'돌봄':['돌봄','늘봄','방과후'],
  '날짜':['날짜','일정','일자'],'변경':['변경','변동'],'임기':['임기','연임'],'연임':['연임','임기','중임'],'회의록':['회의록'],'위원장':['위원장'],
- '범죄':['범죄','결격'],'결격':['결격','범죄경력'],'기간제':['기간제'],'교감':['교감'],'수학여행':['수학여행'],'급식':['급식'],'예산':['예산'],'결산':['결산'],
+ '범죄':['범죄','결격'],'결격':['결격','범죄경력'],'기간제':['기간제'],'교감':['교감'],'수학여행':['수학여행'],'급식':['급식'],'조식':['조식','석식','아침급식'],'석식':['석식','조식','저녁급식'],'우유':['우유급식','우유'],'식재료':['식재료','원산지','품질기준'],'예산':['예산'],'결산':['결산'],
  '학부모회':['학부모회'],'학생':['학생'],'수당':['수당','무보수','여비','실비'],'여비':['여비','실비','교통비'],'보궐':['보궐','결원'],'결원':['결원','보궐'],
  '운영위':['학교운영위원회','학운위'],'기부':['기부','발전기금'],'기탁':['발전기금','기부'],'후원':['발전기금','후원'],'찬조':['발전기금','찬조'],'휴대폰':['휴대전화'],'핸드폰':['휴대전화'],'스마트폰':['휴대전화','스마트기기'],'대관':['시설개방','체육시설'],'시설개방':['체육시설'],'소풍':['현장체험학습'],'앱':['소프트웨어'],'학폭':['학교폭력'],'구매':['구입','구매'],
  '무투표':['무투표'],'외국인':['외국인','외국'],'조부모':['조부모'],'계부모':['계부모'],'서면':['서면'],'가부':['가부','동수','찬반이 같으면','찬성과 반대가 같으면'],'동수':['동수','가부','찬반이 같으면','찬성과 반대가 같으면']
@@ -1844,7 +1915,7 @@ const raw=s=>String(s).replace(/\s+/g,' ').toLowerCase();
 function entry(o){const t=o.title+' '+(o.kw||''),b=o.body||'';o.nt=norm(t);o.nb=norm(b);o.rt=raw(t);o.rb=raw(b);return o}
 /* 두 글자 이하 낱말은 띄어쓰기를 살려 비교한다(‘활동 수련’이 ‘동수’로 잡히지 않게) */
 const inT=(o,a)=>(a.length<3?o.rt:o.nt).includes(a),inB=(o,a)=>(a.length<3?o.rb:o.nb).includes(a);
-function needEntry(x){return entry({type:'need',title:x.n,kw:x.kw+' '+x.q,body:x.a+' '+x.why+' '+x.law+' 심의 안건',label:'심의 대상 판별기 · '+NEEDC[x.c],need:x,go:['tool-need',x.k]})}
+function needEntry(x){return entry({type:'need',title:x.n,kw:x.kw+' '+x.q,body:x.a+' '+x.why+' '+(x.list||[]).join(' ')+' '+x.law+' '+(x.src||'')+' 심의 안건',label:'심의 대상 판별기 · '+NEEDC[x.c],need:x,go:['tool-need',x.k]})}
 let INDEX=null,CORPUS='',RAWC='';
 function hasWord(w){if(!INDEX)buildIndex();const n=norm(w);return (n.length<3?RAWC:CORPUS).includes(n)}
 /* 모든 낱말이 들어 있는 글을 먼저 찾고, 없으면 드문 낱말이 많이 맞는 순서로 보여 준다 */
@@ -1895,12 +1966,18 @@ function pSearch(){
   const groups={};res.forEach(r=>{(groups[r.type]=groups[r.type]||[]).push(r)});
   const order=['need','guide','qa','tool','month','law','term','real'];
   const snip=(body)=>{const n=body;const idx=(()=>{for(const alts of terms)for(const a of alts){const re=new RegExp(a.split('').map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*'),'i');const m=n.match(re);if(m)return m.index}return 0})();const st=Math.max(0,idx-40);return (st>0?'…':'')+n.slice(st,st+150)};
-  let h=`<div class="small muted">${R.near?'낱말이 모두 들어 있는 글은 없어, 가까운 내용부터 보여 드립니다.':res.length+'건'}</div>`;
+  let h='';
+  if(groups.need){const b=groups.need[0].need,d=vd(b);
+   h+=`<section class="sbest" aria-label="가장 가까운 답"><div class="small muted">가장 가까운 답 · ${NEEDC[b.c]}</div><h2>${highlight(b.n,terms)}</h2>${vBanner(d.t,d.i,d.m,b.a,b.b)}<p style="margin:12px 0 0"><button class="btn small" data-go="tool-need" data-arg="${b.k}">근거와 할 일 보기</button></p></section>`;
+   if(groups.need.length>=3)h+=`<div class="vfil" id="sfil" role="group" aria-label="판정으로 거르기">${[['','전체'],['c','✔ 심의 필요'],['a','✕ 필요 없음'],['d','? 확인 필요']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${!k}">${t}</button>`).join('')}</div>`;}
+  h+=`<div class="small muted">${R.near?'낱말이 모두 들어 있는 글은 없어, 가까운 내용부터 보여 드립니다.':res.length+'건'}</div>`;
   order.forEach(t=>{if(!groups[t])return;const list=groups[t];const lim=R.near?(t==='need'?4:5):t==='real'?8:30;
-   h+=`<div class="sgroup">${TYPEN[t]} ${list.length}</div>`+list.slice(0,lim).map((it,i)=>`<div class="sitem" data-k="${t}-${i}"><div class="small muted">${esc(it.label)}</div><div class="st">${highlight(it.title,terms)}${it.need?' '+needBadge(it.need):''}</div>${it.need?`<div class="ss">${highlight(it.need.a,terms)}</div>`:it.body?`<div class="ss">${highlight(snip(it.body),terms)}</div>`:''}</div>`).join('')+(list.length>lim?`<div class="small muted">… 외 ${list.length-lim}건</div>`:'');
+   const s0=t==='need'?1:0;if(list.length<=s0)return;
+   h+=`<div class="sgroup">${t==='need'?'다른 활동':TYPEN[t]} ${list.length-s0}</div>`+list.slice(s0,lim+s0).map((it,j)=>{const i=j+s0;return `<div class="sitem${it.need?' vk '+vd(it.need).t:''}" data-k="${t}-${i}"><div class="small muted">${esc(it.label)}</div><div class="st">${highlight(it.title,terms)}${it.need?' '+needBadge(it.need):''}</div>${it.need?`<div class="ss">${highlight(it.need.a,terms)}</div>`:it.body?`<div class="ss">${highlight(snip(it.body),terms)}</div>`:''}</div>`}).join('')+(list.length-s0>lim?`<div class="small muted">… 외 ${list.length-s0-lim}건</div>`:'');
   });
   if(groups.need||v.includes('심의'))h+=ask;
-  $('#sr').innerHTML=h;
+  $('#sr').innerHTML=h;delete $('#sr').dataset.f;
+  $('#sr').querySelectorAll('#sfil button').forEach(b=>b.onclick=()=>{$('#sr').dataset.f=b.dataset.f;$('#sr').querySelectorAll('#sfil button').forEach(e=>e.setAttribute('aria-pressed',e===b))});
   $('#sr').querySelectorAll('.sitem').forEach(el=>el.onclick=()=>{const [t,i]=el.dataset.k.split('-');const it=groups[t][+i];
    if(it.type==='qa'){go('qa',it.go[2])}else go(it.go[0],it.go[1]);});
  };
@@ -1909,11 +1986,25 @@ function pSearch(){
  draw();if(!q)setTimeout(()=>$('#sq').focus(),50);
 }
 
+/* ─── 주소로 들어온 검색어(?q=): 딱 맞는 화면이 있으면 바로 연다 ───
+   학교 연장통에서 ‘학교급식 학운위’를 찾으면 ?q=학교급식 으로 들어옵니다.
+   심의 대상 판별기 항목 이름에 찾는 말이 모두 들어 있으면 그 항목을, 아니면 검색 결과를 엽니다. */
+const QP_GENERIC=new Set(['심의','심의대상','안건','의결','자문','학운위','운영위','운영위원회','학교운영위원회','학교운영위','받아야','필요','대상','여부'].map(norm));
+function qpTarget(q){
+ if(!INDEX)buildIndex();
+ const R=find(INDEX,q),top=R.list[0];
+ if(top&&!R.near&&top.need){
+  const core=R.terms.filter(t=>!QP_GENERIC.has(t[0]));
+  const name=norm(top.need.n+' '+top.need.kw);
+  if(core.length&&core.every(t=>t.some(a=>name.includes(a))))return {page:'tool-need',arg:top.need.k};
+ }
+ return {page:'search',arg:q};
+}
 /* ─── 시작 ─── */
 (function init(){
  let saved=null;try{saved=JSON.parse(store.sget('hw-cur')||'null')}catch(e){}
  let qp=null;try{qp=new URLSearchParams(location.search).get('q')}catch(e){}
- if(qp&&qp.trim()&&store.sget('hw-qp')!==qp){saved={page:'search',arg:qp.trim()};store.sset('hw-qp',qp)}
+ if(qp&&qp.trim()&&store.sget('hw-qp')!==qp){saved=qpTarget(qp.trim());store.sset('hw-qp',qp)}
  H.rep({hw:1,root:true,page:'home'});
  if(saved&&saved.page&&saved.page!=='home'){cur=saved;H.push({hw:1,page:cur.page,arg:cur.arg})}
  else{cur={page:'home',arg:null};H.push({hw:1,page:'home',arg:null})}
